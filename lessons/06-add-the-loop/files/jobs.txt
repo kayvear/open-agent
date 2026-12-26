@@ -1,0 +1,7 @@
+Maple Street Bike Shop: open jobs
+
+Job 213: Lena. Puncture repair. Not a member.
+Job 214: Omar. Full service. Member, so check members.txt for the discount.
+Job 215: Priya. Brake adjustment. Not a member.
+
+Prices are in prices.txt.

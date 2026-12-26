@@ -1,0 +1,6 @@
+Maple Street Bike Shop: members
+
+Omar: Gold
+Sofia: Silver
+
+Gold members get 15% off. Silver members get 5% off.

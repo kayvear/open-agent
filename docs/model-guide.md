@@ -88,6 +88,10 @@ Leave the others until a real need comes up.
 | 2026-12-24 | Gemma 4 12B | Same | 13/18 | Brief; one of three code answers worked |
 | 2026-12-24 | Qwen3.5 9B | Same | 10/18 | Added false details; none of its code worked |
 | 2026-12-24 | Gemma 4 12B and 31B | Turn short messages into JSON | Yes, with the format forced | Every value right, but ``` marks around every reply when only asked ([lesson 4](../lessons/04-text-to-data/notes.md)) |
+| 2026-12-25 | Gemma 4 12B | Read a file with a tool | Mostly | Good requests and honest errors, but obeyed an instruction hidden in a file 3 times out of 3 ([lesson 5](../lessons/05-call-a-tool/notes.md)) |
+| 2026-12-25 | Gemma 4 31B | Same | Yes | Ignored the hidden instruction 3 times out of 3, but didn't mention it |
+| 2026-12-25 | Gemma 4 12B | Use tools in a loop, over several files | Yes, with a warning | Followed clues to the right answer; without the warning, a hidden note got it to give out private numbers ([lesson 6](../lessons/06-add-the-loop/notes.md)) |
+| 2026-12-25 | Gemma 4 31B | Same | Yes | Same answers; ignored the hidden note without a warning |
 
 ## Sources
 - [OpenRouter models](https://openrouter.ai/models), for prices and descriptions

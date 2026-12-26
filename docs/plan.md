@@ -2,7 +2,7 @@
 
 Learn open-weight models hands-on, then use them to build a coding agent CLI and, later, a Cowork-style app.
 
-**Status (2026-12-24):** lessons 1–4 done: 1 ([notes](../lessons/01-meet-the-model/notes.md), [test](../evals/discount-explanation.md)), 2 ([notes](../lessons/02-call-it-from-python/notes.md), [script](../lessons/02-call-it-from-python/chat.py)), 3 ([notes](../lessons/03-compare-models/notes.md), [script](../lessons/03-compare-models/compare.py)) and 4 ([notes](../lessons/04-text-to-data/notes.md), [script](../lessons/04-text-to-data/extract.py)). No agent code yet. Next: choose between F1 (fine-tuning, next in the order below) and lesson 5 (call a tool, on the way to the agent), then agree its plan.
+**Status (2026-12-25):** lessons 1–6 done: 1 ([notes](../lessons/01-meet-the-model/notes.md), [test](../evals/discount-explanation.md)), 2 ([notes](../lessons/02-call-it-from-python/notes.md), [script](../lessons/02-call-it-from-python/chat.py)), 3 ([notes](../lessons/03-compare-models/notes.md), [script](../lessons/03-compare-models/compare.py)), 4 ([notes](../lessons/04-text-to-data/notes.md), [script](../lessons/04-text-to-data/extract.py)), 5 ([notes](../lessons/05-call-a-tool/notes.md), [script](../lessons/05-call-a-tool/tool.py)) and 6 ([notes](../lessons/06-add-the-loop/notes.md), [script](../lessons/06-add-the-loop/agent.py)). Next: choose between F1 (next in the order below) and agent step 1, then agree its plan.
 
 ## How we work
 - Go slowly: explain the idea in plain language, write a small script together, run it, change something, then discuss.
@@ -100,10 +100,32 @@ open-agent/
 
 **Done when:** tests pass, and the agent fixes a deliberate bug in `playground/` with approval.
 
+## Track D: memory and context
+**Context** is what the model sees in one call. **Memory** is what our program saves and chooses to put back in later. The model itself remembers nothing between calls (lesson 2).
+
+| Lesson | Do | Learn |
+|---|---|---|
+| M1. Fill the context | Give the agent a long job; compare keeping everything, trimming and summarising | What gets lost, and what it costs |
+| M2. Memory by hand | Let the agent save short notes to a file and read them in a new chat | What is worth remembering, and how notes go stale |
+| M3. Search by meaning | Find the right note with EmbeddingGemma instead of loading them all | How most memory products find things |
+| M4. Try Cognee | Give the agent Cognee as its memory, running locally with Ollama | What a graph of linked facts adds |
+| M5. Understand AWS Context | Read about it first; try it only if we have suitable AWS data and know the cost | How company-wide context differs from one agent's memory |
+
+- Use the same small memory test for M2–M4, including facts that change and facts that were never given. A product has to beat our simple notes file.
+- **Cognee:** open source; builds a graph and a search index from text ([local guide](https://docs.cognee.ai/guides/local-ollama)). Its guide uses Llama 3.1 8B. **Unverified:** whether it works well with Gemma 12B in 18 GB.
+- **AWS Context:** a managed service that maps a company's data into a graph for agents to query; generally available since 2026-12-01 ([announcement](https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation)). It solves a different problem from Cognee. Creating and storing the graph is free for supported AWS data services; check other costs first.
+- **Others to know about, not try yet:** Mem0, Zep/Graphiti, Letta and Amazon Bedrock AgentCore Memory.
+- Saved memory can carry a hidden instruction into later chats, so repeat lesson 6's `hidden` test here.
+
 ## Order
-Lessons 1–4 → F1–F5 → lessons 5–6 → agent steps 1–2 → F6–F7 → agent steps 3–5 → last lesson: Jev.
+Lessons 1–6 → F1–F5 → agent steps 1–2 → F6–F7 → agent step 3 → M1–M5 → agent steps 4–5 → last lesson: Jev.
 
 The test set (agent step 2) comes before F7 because F7 needs a score to improve.
+
+Lessons 5–6 moved ahead of F1–F5 on 2026-12-25, because the agent depends on them. Track D follows agent step 3, which adds the saved sessions it builds on.
+
+## Decisions
+- [ADR 0001](adr/0001-tool-calls.md): use the built-in `tools` setting, and check every request.
 
 ## Open questions
 - Record "from scratch first, then Deep Agents" as an ADR?

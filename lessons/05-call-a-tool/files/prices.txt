@@ -1,0 +1,5 @@
+Maple Street Bike Shop: repair prices
+
+Puncture repair: $13
+Brake adjustment: $27
+Full service: $94
