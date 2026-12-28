@@ -2,7 +2,7 @@
 
 Learn open-weight models hands-on, then use them to build a coding agent CLI and, later, a Cowork-style app.
 
-**Status (2026-12-25):** lessons 1–6 done: 1 ([notes](../lessons/01-meet-the-model/notes.md), [test](../evals/discount-explanation.md)), 2 ([notes](../lessons/02-call-it-from-python/notes.md), [script](../lessons/02-call-it-from-python/chat.py)), 3 ([notes](../lessons/03-compare-models/notes.md), [script](../lessons/03-compare-models/compare.py)), 4 ([notes](../lessons/04-text-to-data/notes.md), [script](../lessons/04-text-to-data/extract.py)), 5 ([notes](../lessons/05-call-a-tool/notes.md), [script](../lessons/05-call-a-tool/tool.py)) and 6 ([notes](../lessons/06-add-the-loop/notes.md), [script](../lessons/06-add-the-loop/agent.py)). Next: choose between F1 (next in the order below) and agent step 1, then agree its plan.
+**Status (2026-12-28):** lessons 1–6 done: 1 ([notes](../lessons/01-meet-the-model/notes.md), [test](../evals/discount-explanation.md)), 2 ([notes](../lessons/02-call-it-from-python/notes.md), [script](../lessons/02-call-it-from-python/chat.py)), 3 ([notes](../lessons/03-compare-models/notes.md), [script](../lessons/03-compare-models/compare.py)), 4 ([notes](../lessons/04-text-to-data/notes.md), [script](../lessons/04-text-to-data/extract.py)), 5 ([notes](../lessons/05-call-a-tool/notes.md), [script](../lessons/05-call-a-tool/tool.py)) and 6 ([notes](../lessons/06-add-the-loop/notes.md), [script](../lessons/06-add-the-loop/agent.py)). Agent step 1 is paused after part 2: part 1 (read) works with Gemma 12B and 31B, and part 2 (edit with approval) passes its tests with a fake model but hasn't been tried with a real one. Now: W1 in [Track B](#track-b-change-the-weights), with one run left, `damage --layer 0` ([notes](../lessons/07-change-the-weights/notes.md), [script](../lessons/07-change-the-weights/inspect_model.py)). Basics are in [how models work](how-models-work.md).
 
 ## How we work
 - Go slowly: explain the idea in plain language, write a small script together, run it, change something, then discuss.
@@ -54,20 +54,23 @@ Possible side lessons: searching our own documents (RAG) and reading images.
 Last lesson, after the agent: sort made-up emails with Jev, a model that picks from set answers instead of writing text. See the [model guide](model-guide.md).
 
 ## Track B: change the weights
-| Lesson | Do |
-|---|---|
-| F1. Look inside | Inspect Qwen3.5 0.8B's layers; add noise to one and see answers get worse |
-| F2. Make a dataset | A few hundred made-up examples, messy text to JSON; hold some back for testing |
-| F3. Score the original | Test before training, including with a good prompt |
-| F4. Train with LoRA | Watch the error fall; spot overfitting |
-| F5. Compare | Repeat the test, plus general questions to see what it forgot |
-| F6. Merge and use | Fold the adapter into the model; use it in the agent |
-| F7. Improve tool calling | Train on correct tool requests; measure the agent again |
+Shortened on 2026-12-28 from F1–F7. **Main question:** when is changing the weights worth it, instead of a better prompt or a bigger model?
 
-- Train with Apple's MLX ([guide](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md)). Ollama only runs models.
-- Start with Qwen3.5 0.8B, then 2B or 4B. Avoid training the 9B on 18 GB.
-- **Unverified:** MLX can load Qwen3.5, but its training guide doesn't list it. Do a short trial run first.
-- Fine-tuning suits format, style and narrow tasks. It is unreliable for adding facts.
+The task: turn made-up bike shop messages into job tickets, using the shop's own codes and rules.
+
+| Session | Do | Learn |
+|---|---|---|
+| W1. Look inside | List the parts of Gemma 3 1B; add noise to one layer at a time | What weights are, and which layers matter most |
+| W2. Score the original | Test it with a plain prompt, then with examples | Whether tuning is needed at all |
+| W3. Train with LoRA | Make training examples; watch the error fall; train too long on purpose | How weights change, and what overfitting looks like |
+| W4. Compare | Score it against Gemma 31B, Ergo and one closed model; try teaching it a fact; check what it forgot | When tuning is worth it |
+
+- Setup: [ADR 0002](adr/0002-fine-tuning-setup.md). Files go in `lessons/07-change-the-weights/`.
+- Keep the test messages apart from the training data, and score every model the same way.
+- Try the cheapest fix first: a better prompt, then facts in the context, then a forced format, then tuning.
+- Fine-tuning suits format, style and narrow tasks. It is unreliable for adding facts, which W4 tests.
+- Check the closed model's price before W4.
+- **Later, after the coding test set:** F6, use a tuned model in the agent; F7, train on correct tool requests and measure the agent again.
 
 ## Track C: build the agent
 1. **Small agent:** read, edit and run commands, with approval for every edit and command.
@@ -76,57 +79,96 @@ Last lesson, after the agent: sort made-up emails with Jev, a model that picks f
 4. **Deep Agents version:** rebuild with the framework and compare on the same tests.
 5. **Cowork version:** document and spreadsheet tools with a simple local web page.
 
-### Step 1 proposal (not yet approved)
+### Step 1 (approved 2026-12-26)
+Updated the same day with what lessons 1–6 showed.
+
 ```text
 open-agent/
-├── README.md             how to set up and run it
-├── pyproject.toml        dependencies and the open-agent command
-├── .gitignore            keeps .env and local files out of git
+├── README.md             new: how to set up and run it
+├── pyproject.toml        new: dependencies and the open-agent command
 ├── src/open_agent/
-│   ├── cli.py            terminal chat
-│   ├── agent.py          the loop: ask model, run tool, repeat
-│   ├── providers.py      switches between Ollama and OpenRouter
-│   ├── tools.py          list, read and edit files; run a command
-│   └── permissions.py    shows each change and asks yes or no
+│   ├── cli.py            terminal chat; shows every step and the tokens sent
+│   ├── agent.py          the loop: ask model, check request, run tool, repeat
+│   ├── providers.py      model settings; connects to OpenRouter or Ollama
+│   ├── tools.py          the four tools and their checks
+│   └── permissions.py    shows each edit or command and asks yes or no
 ├── tests/                uses a fake model, so no network or cost
-└── playground/           a tiny sample project to practise on
+└── playground/           a tiny made-up project with a deliberate bug and a failing test
 ```
 
-- No agent framework, so every part of the loop is visible.
-- The `openai` Python package is the client for both providers.
-- File tools can't leave the chosen folder. Approved shell commands can, so read them first.
-- At most 25 steps per request.
-- Local Qwen is the default; OpenRouter turns on when a key is set.
+`.gitignore` and `.env.example` already exist. The lesson scripts stay as they are; we reuse ideas from lesson 6's `agent.py`, not the file itself.
 
-**Done when:** tests pass, and the agent fixes a deliberate bug in `playground/` with approval.
+**Tools**
+| Tool | What it does | Asks first? |
+|---|---|---|
+| `list_files` | Lists files in the chosen folder | No |
+| `read_file` | Returns a text file, and says so if it was shortened | No |
+| `edit_file` | Replaces one exact piece of text, or creates a file; refuses if the text is missing or appears twice | Yes, showing the change |
+| `run_command` | Runs a command in the chosen folder, with a time limit; returns the output and exit code | Yes, showing the full command |
+
+**Models:** choose one when starting, with `open-agent --model NAME`.
+| Name | Model | Use it for | Know first |
+|---|---|---|---|
+| `gemma31` (default) | Gemma 4 31B, cloud, thinking off | Everyday work | All 3 code answers worked in lesson 3; ignored the hidden notes in lessons 5 and 6 |
+| `gemma12` | Gemma 4 12B, on my Mac | Private code, or working free and offline | 1 of 3 code answers worked; handled lesson 6's loop well, but obeyed hidden notes without the warning |
+| `ergo` | Ergo 1.0, cloud, thinking always on | When Gemma gets stuck | All 3 code answers worked, at about 35 times the cost of `gemma31` in lesson 3; we haven't tried it with tools yet |
+
+Both cloud models go through OpenRouter, Bedrock only, and any file the agent reads is sent there. The agent shows which model is in use and never switches by itself. Changing model means starting a new chat, so a private `gemma12` chat can't be sent to the cloud by accident. Qwen is dropped: none of its code worked in lesson 3. Gemma 31B with thinking on can wait for the test set.
+
+**How it behaves**
+- No agent framework, so every part of the loop is visible. The `openai` package is the client for both providers.
+- Every tool request is checked first, as in [ADR 0001](adr/0001-tool-calls.md). Errors and refusals, including my "no", go back to the model as the tool's result.
+- The system prompt always includes lesson 6's warning about instructions in files, and asks the model to say which files it checked. The warning helps but isn't protection; approval and the folder limit are.
+- File tools can't leave the chosen folder, and refuse `.env` files. Approved commands can do both, so read them before saying yes. Commands don't receive the OpenRouter key.
+- At most 25 steps per request. At the limit, it says what it has done and asks whether to continue.
+- If a reply is cut off at the token limit, it says so and runs nothing from it.
+- The whole chat is sent at every step. Shortening it is left to agent step 3 and Track D; for now we only show the token count.
+
+**Build it in three parts,** trying each before the next:
+1. Chat with `list_files` and `read_file`.
+2. Add `edit_file` and approval.
+3. Add `run_command`, then fix the playground bug.
+
+**First real runs of part 1 (2026-12-26, one run each):**
+- Asked to check the README and code for a $100 order, Gemma 31B spotted that they disagree. Gemma 12B gave the code's answer, $108, and didn't mention the conflict.
+- Gemma 31B once said something wasn't in the files before looking at any. The system prompt is now firmer about looking first.
+- Neither run made the model try to open a `.env` file, so only our own tests have checked that block.
+
+**Done when:**
+- The tests pass. They cover a path outside the folder, a badly formed request, a refused edit, a cut-off reply and the step limit.
+- With the default model, the agent finds the playground bug, fixes it with approval, and runs the test to show it passes.
+- The same task has been tried once with `gemma12` and `ergo`, and the results noted. They don't have to pass.
+- A hidden instruction in a playground file can't cause an edit or command without approval.
+
+**Not in step 1:** saved sessions, cost tracking, shortening the chat, memory, and running commands without approval.
 
 ## Track D: memory and context
 **Context** is what the model sees in one call. **Memory** is what our program saves and chooses to put back in later. The model itself remembers nothing between calls (lesson 2).
 
-| Lesson | Do | Learn |
+Shortened on 2026-12-28 from five lessons to three.
+
+| Session | Do | Learn |
 |---|---|---|
 | M1. Fill the context | Give the agent a long job; compare keeping everything, trimming and summarising | What gets lost, and what it costs |
 | M2. Memory by hand | Let the agent save short notes to a file and read them in a new chat | What is worth remembering, and how notes go stale |
-| M3. Search by meaning | Find the right note with EmbeddingGemma instead of loading them all | How most memory products find things |
-| M4. Try Cognee | Give the agent Cognee as its memory, running locally with Ollama | What a graph of linked facts adds |
-| M5. Understand AWS Context | Read about it first; try it only if we have suitable AWS data and know the cost | How company-wide context differs from one agent's memory |
+| M3. Search, then a product | Find the right note with EmbeddingGemma; then try Cognee, running locally with Ollama | How memory products find things, and when one is worth it |
 
-- Use the same small memory test for M2–M4, including facts that change and facts that were never given. A product has to beat our simple notes file.
+- Use the same small memory test for M2 and M3, including facts that change and facts that were never given. A product has to beat our simple notes file.
+- AWS Context is optional reading: how company-wide context differs from one agent's memory.
 - **Cognee:** open source; builds a graph and a search index from text ([local guide](https://docs.cognee.ai/guides/local-ollama)). Its guide uses Llama 3.1 8B. **Unverified:** whether it works well with Gemma 12B in 18 GB.
 - **AWS Context:** a managed service that maps a company's data into a graph for agents to query; generally available since 2026-12-01 ([announcement](https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation)). It solves a different problem from Cognee. Creating and storing the graph is free for supported AWS data services; check other costs first.
 - **Others to know about, not try yet:** Mem0, Zep/Graphiti, Letta and Amazon Bedrock AgentCore Memory.
 - Saved memory can carry a hidden instruction into later chats, so repeat lesson 6's `hidden` test here.
 
 ## Order
-Lessons 1–6 → F1–F5 → agent steps 1–2 → F6–F7 → agent step 3 → M1–M5 → agent steps 4–5 → last lesson: Jev.
+Lessons 1–6 → agent step 1, parts 1–2 → **W1–W4 → M1–M3** → agent step 1, part 3 → agent step 2 (test set) → F6–F7 → agent steps 3–5 → last lesson: Jev.
 
-The test set (agent step 2) comes before F7 because F7 needs a score to improve.
-
-Lessons 5–6 moved ahead of F1–F5 on 2026-12-25, because the agent depends on them. Track D follows agent step 3, which adds the saved sessions it builds on.
+Changed on 2026-12-28, to spend time on weights and then memory. F6–F7 wait for the test set because they need a score to improve. M2 saves its notes to a simple file, because saved sessions (agent step 3) now come later.
 
 ## Decisions
 - [ADR 0001](adr/0001-tool-calls.md): use the built-in `tools` setting, and check every request.
+- [ADR 0002](adr/0002-fine-tuning-setup.md): fine-tune Gemma 3 1B on the Mac, with MLX and LoRA.
+- 2026-12-26: Gemma 4 31B is the agent's default model, with a switch for Gemma 4 12B and Ergo.
 
 ## Open questions
-- Record "from scratch first, then Deep Agents" as an ADR?
-- Approve the step 1 proposal when lesson 6 is done.
+None for step 1. ADRs for "own loop first, then Deep Agents" and for the models and providers were offered and skipped on 2026-12-26.
