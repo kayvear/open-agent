@@ -1,0 +1,21 @@
+# Lesson 7, part W3: the normal training run. Run from the project folder:
+#   uv run --no-project --python 3.13 --with 'mlx-lm[train]==0.32.2' mlx_lm.lora --config lessons/07-change-the-weights/train.yaml
+model: mlx-community/gemma-3-1b-it-bf16
+train: true
+data: lessons/07-change-the-weights/data/full
+adapter_path: lessons/07-change-the-weights/adapters/normal  # where the add-on is saved
+
+fine_tune_type: lora
+num_layers: 16  # the last 16 of 26
+lora_parameters: {rank: 8, dropout: 0.0, scale: 20.0}  # the tool's defaults
+mask_prompt: true  # learn to write the ticket, not the prompt
+
+batch_size: 4  # tickets per step
+iters: 200  # steps; 400 tickets / 4 per step = 100 steps to see each ticket once
+learning_rate: 0.00005  # size of each nudge
+seed: 0
+
+steps_per_report: 10
+steps_per_eval: 25
+val_batches: -1  # use every validation ticket
+save_every: 1000  # only the final add-on is needed

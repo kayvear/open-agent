@@ -1,0 +1,21 @@
+# Lesson 7, part W3: training too long on purpose, to see overfitting. Run from the project folder:
+#   uv run --no-project --python 3.13 --with 'mlx-lm[train]==0.32.2' mlx_lm.lora --config lessons/07-change-the-weights/overfit.yaml
+model: mlx-community/gemma-3-1b-it-bf16
+train: true
+data: lessons/07-change-the-weights/data/small
+adapter_path: lessons/07-change-the-weights/adapters/overfit  # where the add-on is saved
+
+fine_tune_type: lora
+num_layers: 16  # the last 16 of 26
+lora_parameters: {rank: 8, dropout: 0.0, scale: 20.0}  # the tool's defaults
+mask_prompt: true  # learn to write the ticket, not the prompt
+
+batch_size: 4  # tickets per step
+iters: 600  # steps; 20 tickets / 4 per step = 5 steps to see each ticket once, so 120 times each
+learning_rate: 0.00005  # size of each nudge
+seed: 0
+
+steps_per_report: 10
+steps_per_eval: 50
+val_batches: -1  # use every validation ticket
+save_every: 1000  # only the final add-on is needed

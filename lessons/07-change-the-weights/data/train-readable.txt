@@ -1,0 +1,1199 @@
+Good morning, it's Abena. The gears need tuning, and the wheel needs straightening. It has to be ready by Thursday.
+  {"name": "Abena", "jobs": ["G1", "W1"], "due": "Thursday", "priority": "B"}
+
+Hey, Farah here! The back tyre is bald and needs replacing. No rush with this one.
+  {"name": "Farah", "jobs": ["T2"], "due": null, "priority": "C"}
+
+Hi, Rafael here. There's a nail in my tyre and it's gone flat. By Monday, please.
+  {"name": "Rafael", "jobs": ["T1"], "due": "Monday", "priority": "B"}
+
+Hello, my name is Hamid. The chain is rusty and I want a new one.
+  {"name": "Hamid", "jobs": ["G2"], "due": null, "priority": "B"}
+
+Hi, Nadia here. The chain has snapped, the wheel needs straightening, and the gears are slipping when I climb hills. No rush with this one.
+  {"name": "Nadia", "jobs": ["G1", "G2", "W1"], "due": null, "priority": "C"}
+
+Hi, Zane here. It's time for a full service. I hit a kerb and bent the wheel. My speedometer has stopped. The tyres are in good shape. I can bring it in on Monday, and I need it back for Sunday.
+  {"name": "Zane", "jobs": ["W1", "S1"], "due": "Sunday", "priority": "B"}
+
+Hi, Oscar here. The chain has snapped. The brake lever feels loose. Can you do it by today?
+  {"name": "Oscar", "jobs": ["B1", "G2"], "due": "today", "priority": "A"}
+
+Hello, my name is Sanjay. The gears keep jumping, I'd like to have a full service done, and my chain is worn out. You straightened the wheel in spring. There's no rush.
+  {"name": "Sanjay", "jobs": ["G2", "S1"], "due": null, "priority": "C"}
+
+Vera speaking. The back tyre has a puncture. No rush with this one.
+  {"name": "Vera", "jobs": ["T1"], "due": null, "priority": "C"}
+
+My chain is worn out. I want the bike to have a full service. There's no rush. My name's Tariq.
+  {"name": "Tariq", "jobs": ["G2", "S1"], "due": null, "priority": "C"}
+
+Hello, my name is Edith. I want the back tyre swapped for a new one. There's no rush.
+  {"name": "Edith", "jobs": ["T2"], "due": null, "priority": "C"}
+
+Hey, Quinn here! The brake lever feels loose. Can I collect it on Monday?
+  {"name": "Quinn", "jobs": ["B1"], "due": "Monday", "priority": "A"}
+
+I want the bike to have a full service, and I'd like a new tyre on the front. There's no rush.
+  {"name": null, "jobs": ["T2", "S1"], "due": null, "priority": "C"}
+
+Good morning, it's Kira. It skips when I change gear, the back wheel isn't straight, and my front brake is rubbing on the wheel. No rush with this one.
+  {"name": "Kira", "jobs": ["B1", "G1", "W1"], "due": null, "priority": "A"}
+
+The brake pads are worn down. There's no rush. From Gita
+  {"name": "Gita", "jobs": ["B2"], "due": null, "priority": "A"}
+
+I'm Edith. You adjusted the gears last time. I was going to ask for the new tyre, but do this instead: I want the bike to have a full service. It has to be ready by Wednesday.
+  {"name": "Edith", "jobs": ["S1"], "due": "Wednesday", "priority": "B"}
+
+I'd like mudguards fitted. I need it back for Monday. Cheers, Vera.
+  {"name": "Vera", "jobs": ["X0"], "due": "Monday", "priority": "B"}
+
+Heidi speaking. I want the bike to have a full service, the wheel needs straightening, and the back tyre is bald and needs replacing. By Friday, please.
+  {"name": "Heidi", "jobs": ["T2", "W1", "S1"], "due": "Friday", "priority": "B"}
+
+I want to book a full service. I'd like the chain replaced. The tread has worn away, so I need a new tyre. Cheers, Lila.
+  {"name": "Lila", "jobs": ["T2", "G2", "S1"], "due": null, "priority": "B"}
+
+Good morning, it's Umar. You changed my brake pads last month. The gears keep jumping. There's no rush.
+  {"name": "Umar", "jobs": ["G1"], "due": null, "priority": "C"}
+
+The gears are slipping when I climb hills. It has to be ready by Thursday.
+  {"name": null, "jobs": ["G1"], "due": "Thursday", "priority": "B"}
+
+It's due its yearly full service, the brake pads are worn down, and I'd like a new tyre on the front. I'm riding on Wednesday, so I need it by then. Cheers, Kira.
+  {"name": "Kira", "jobs": ["T2", "B2", "S1"], "due": "Wednesday", "priority": "A"}
+
+Hey, Vera here! I want a new chain put on. My brake pads are finished. By Wednesday, please.
+  {"name": "Vera", "jobs": ["B2", "G2"], "due": "Wednesday", "priority": "A"}
+
+Good morning, it's Lila. I'd like to have a full service done, the rear wheel wobbles at speed, and the brakes catch on the rim. I need it back for Thursday.
+  {"name": "Lila", "jobs": ["W1", "S1"], "due": "Thursday", "priority": "A"}
+
+You changed my brake pads last month. There's a nail in my tyre and it's gone flat, and it's due its yearly full service.
+  {"name": null, "jobs": ["T1", "S1"], "due": null, "priority": "B"}
+
+I was going to ask for the full service, but do this instead: it skips when I change gear. Take as long as you like, there's no hurry. My name's Umar.
+  {"name": "Umar", "jobs": ["G1"], "due": null, "priority": "C"}
+
+I want to book a full service. I'd like new brake pads fitted. My bike lock is stuck. I need it back for Saturday. No, wait, Wednesday.
+  {"name": null, "jobs": ["B2", "S1"], "due": "Wednesday", "priority": "A"}
+
+I want the bike to have a full service. It has to be ready by Saturday. Actually, Friday is better. From Cyrus
+  {"name": "Cyrus", "jobs": ["S1"], "due": "Friday", "priority": "B"}
+
+You adjusted the gears last time. The brake lever feels loose, the saddle is torn, and I want the bike to have a full service. I'm in no rush.
+  {"name": null, "jobs": ["S1"], "due": null, "priority": "A"}
+
+Hi, Jamal here. The gears need tuning. It has to be ready tomorrow.
+  {"name": "Jamal", "jobs": ["G1"], "due": "tomorrow", "priority": "A"}
+
+Good morning, it's Gita. I want the bike to have a full service. The chain has snapped.
+  {"name": "Gita", "jobs": ["G2", "S1"], "due": null, "priority": "B"}
+
+Good morning, it's Nadia. The tyres are in good shape. I'd like new brake pads fitted. It has to be ready by Saturday. Actually, Friday is better.
+  {"name": "Nadia", "jobs": ["B2"], "due": "Friday", "priority": "A"}
+
+Yara speaking. You straightened the wheel in spring. My old tyre is cracked, so I want a new one. I'd like the chain replaced. There's no rush.
+  {"name": "Yara", "jobs": ["T2", "G2"], "due": null, "priority": "C"}
+
+Hi, Farah here. The saddle is torn. My front wheel is buckled. Can you do it by tomorrow?
+  {"name": "Farah", "jobs": ["W1"], "due": "tomorrow", "priority": "A"}
+
+I'm Tess. The back wheel isn't straight, the brakes need adjusting, and the gears need tuning. You'll have it from Monday. It has to be ready by Thursday.
+  {"name": "Tess", "jobs": ["B1", "G1", "W1"], "due": "Thursday", "priority": "A"}
+
+Hey, Kira here! I'd like new brake pads fitted. I'm riding on Wednesday, so I need it by then.
+  {"name": "Kira", "jobs": ["B2"], "due": "Wednesday", "priority": "A"}
+
+Hey, Igor here! The pads on my back brake need replacing. The rear wheel wobbles at speed. I want the back tyre swapped for a new one. Can you do it by today?
+  {"name": "Igor", "jobs": ["T2", "B2", "W1"], "due": "today", "priority": "A"}
+
+Good morning, it's Zane. I want to book a full service, and the rear wheel wobbles at speed. It has to be ready by Thursday. Actually, Wednesday is better.
+  {"name": "Zane", "jobs": ["W1", "S1"], "due": "Wednesday", "priority": "B"}
+
+I'm Lila. I want to book a full service. The back tyre is bald and needs replacing. By Monday, please.
+  {"name": "Lila", "jobs": ["T2", "S1"], "due": "Monday", "priority": "B"}
+
+Hi, Noel here. My back brake needs tightening, and I want the brake pads changed. I can bring it in on Friday, and I need it back for Wednesday.
+  {"name": "Noel", "jobs": ["B1", "B2"], "due": "Wednesday", "priority": "A"}
+
+Hi, Alec here. I want to book a full service. My gears won't stay in place. Can I collect it on Wednesday?
+  {"name": "Alec", "jobs": ["S1"], "due": "Wednesday", "priority": "B"}
+
+I want the bike to have a full service, and the brakes catch on the rim. I need it back for Friday.
+  {"name": null, "jobs": ["S1"], "due": "Friday", "priority": "A"}
+
+Hi, Alec here, booking for my friend Gita. The ticket is for Gita. I'd like mudguards fitted. The tread has worn away, so I need a new tyre. No rush with this one.
+  {"name": "Gita", "jobs": ["T2"], "due": null, "priority": "C"}
+
+Hey, Selma here! I'd like mudguards fitted. I want a new chain put on. The brakes work well. There's no rush.
+  {"name": "Selma", "jobs": ["G2"], "due": null, "priority": "C"}
+
+Nothing is wrong with the chain. It's time for a full service, and the back wheel isn't straight. I'm in no rush. Thanks, Bruno
+  {"name": "Bruno", "jobs": ["W1", "S1"], "due": null, "priority": "C"}
+
+Hi, Umar here, booking for my friend Carla. The ticket is for Carla. The brakes catch on the rim. There's a nail in my tyre and it's gone flat. I want to book a full service. It has to be ready by Wednesday.
+  {"name": "Carla", "jobs": ["T1", "S1"], "due": "Wednesday", "priority": "A"}
+
+Hey, Gita here! My old tyre is cracked, so I want a new one. The gears are slipping when I climb hills. My chain is worn out. It has to be ready by Tuesday. Actually, Friday is better.
+  {"name": "Gita", "jobs": ["T2", "G1", "G2"], "due": "Friday", "priority": "B"}
+
+Hey, Ruth here! You changed my brake pads last month. It's time for a full service. I want the back tyre swapped for a new one. Can I collect it on Saturday?
+  {"name": "Ruth", "jobs": ["T2", "S1"], "due": "Saturday", "priority": "B"}
+
+Felix speaking. I want the back tyre swapped for a new one. You adjusted the gears last time. By Tuesday, please.
+  {"name": "Felix", "jobs": ["T2"], "due": "Tuesday", "priority": "B"}
+
+Good morning, it's Isla. I want to book a full service. I'd like the chain replaced. The pads on my back brake need replacing. I'm in no rush.
+  {"name": "Isla", "jobs": ["B2", "G2", "S1"], "due": null, "priority": "A"}
+
+I want the back tyre swapped for a new one. You straightened the wheel in spring. Take as long as you like, there's no hurry. From Dev
+  {"name": "Dev", "jobs": ["T2"], "due": null, "priority": "C"}
+
+You adjusted the gears last time. I want the back tyre swapped for a new one. It has to be ready by Sunday. Thanks, Felix
+  {"name": "Felix", "jobs": ["T2"], "due": "Sunday", "priority": "B"}
+
+Hi, Alec here. The chain has snapped. It has to be ready by Saturday.
+  {"name": "Alec", "jobs": ["G2"], "due": "Saturday", "priority": "B"}
+
+Hello, my name is Umar. It's time for a full service, and my gears won't stay in place.
+  {"name": "Umar", "jobs": ["S1"], "due": null, "priority": "B"}
+
+My bike lock is stuck. No rush with this one. My name's Olga.
+  {"name": "Olga", "jobs": ["X0"], "due": null, "priority": "C"}
+
+I'd like to have a full service done. The chain is rusty and I want a new one. The back wheel isn't straight. You changed my brake pads last month. You'll have it from Monday. It has to be ready by Thursday. From Vera
+  {"name": "Vera", "jobs": ["G2", "W1", "S1"], "due": "Thursday", "priority": "B"}
+
+Hi, Xavier here. It's time for a full service. No rush with this one.
+  {"name": "Xavier", "jobs": ["S1"], "due": null, "priority": "C"}
+
+Oscar speaking. I'd like a new tyre on the front. My gears won't stay in place. Take as long as you like, there's no hurry.
+  {"name": "Oscar", "jobs": ["T2", "G1"], "due": null, "priority": "C"}
+
+The saddle is torn. Can I collect it on Sunday? From Abena
+  {"name": "Abena", "jobs": ["X0"], "due": "Sunday", "priority": "B"}
+
+Hello, my name is Edith. I was going to ask for the new chain, but do this instead: it's time for a full service. By Wednesday, please.
+  {"name": "Edith", "jobs": ["S1"], "due": "Wednesday", "priority": "B"}
+
+I'm Lila. I'd like to have a full service done. By Sunday, please.
+  {"name": "Lila", "jobs": ["S1"], "due": "Sunday", "priority": "B"}
+
+Hey, Farah here! I was going to ask for the new chain, but do this instead: my front tyre keeps losing air. I'm in no rush.
+  {"name": "Farah", "jobs": ["T1"], "due": null, "priority": "C"}
+
+I'm Cyrus. I want the bike to have a full service. I'd like the chain replaced. Can you do it by today?
+  {"name": "Cyrus", "jobs": ["G2", "S1"], "due": "today", "priority": "A"}
+
+Hi, Farah here, booking for my friend Yara. The ticket is for Yara. I need a puncture mended. It has to be ready by Wednesday. Actually, Friday is better.
+  {"name": "Yara", "jobs": ["T1"], "due": "Friday", "priority": "B"}
+
+I'm Bianca. The brake lever feels loose, and the chain is rusty and I want a new one. It has to be ready by Wednesday.
+  {"name": "Bianca", "jobs": ["B1", "G2"], "due": "Wednesday", "priority": "A"}
+
+Hey, Emil here! I want the brake pads changed. It's time for a full service. The back tyre is bald and needs replacing. Can you do it by today?
+  {"name": "Emil", "jobs": ["T2", "B2", "S1"], "due": "today", "priority": "A"}
+
+I'm Heidi. I want the bike to have a full service. My front wheel is buckled. It has to be ready by Sunday. Actually, Wednesday is better.
+  {"name": "Heidi", "jobs": ["W1", "S1"], "due": "Wednesday", "priority": "B"}
+
+I rode over some glass and got a flat. You'll have it from Wednesday. It has to be ready by Thursday. From Milo
+  {"name": "Milo", "jobs": ["T1"], "due": "Thursday", "priority": "B"}
+
+My front wheel is buckled. Can you do it by tomorrow? Thanks, Igor
+  {"name": "Igor", "jobs": ["W1"], "due": "tomorrow", "priority": "A"}
+
+The back tyre has a puncture. I'm collecting it today.
+  {"name": null, "jobs": ["T1"], "due": "today", "priority": "A"}
+
+The gears need tuning. There's no rush. Thanks, Noel
+  {"name": "Noel", "jobs": ["G1"], "due": null, "priority": "C"}
+
+Hi, Alec here. I was going to ask for the new tyre, but do this instead: the gears need tuning. There's no rush.
+  {"name": "Alec", "jobs": ["G1"], "due": null, "priority": "C"}
+
+I'm Tariq. The tread has worn away, so I need a new tyre. The wheel needs straightening. Take as long as you like, there's no hurry.
+  {"name": "Tariq", "jobs": ["T2", "W1"], "due": null, "priority": "C"}
+
+Bianca speaking. The tread has worn away, so I need a new tyre. The chain is rusty and I want a new one. I'm riding on Sunday, so I need it by then.
+  {"name": "Bianca", "jobs": ["T2", "G2"], "due": "Sunday", "priority": "B"}
+
+I'm Tess. I was going to ask for the full service, but do this instead: the back tyre has a puncture. No rush with this one.
+  {"name": "Tess", "jobs": ["T1"], "due": null, "priority": "C"}
+
+Good morning, it's Tess. I'd like the chain replaced, I need a puncture mended, and the gears keep jumping. I'm in no rush.
+  {"name": "Tess", "jobs": ["T1", "G1", "G2"], "due": null, "priority": "C"}
+
+Abena speaking. My back brake needs tightening, and the back tyre has a puncture. I'm in no rush.
+  {"name": "Abena", "jobs": ["T1", "B1"], "due": null, "priority": "A"}
+
+The brakes need adjusting. My front wheel is buckled. The gears keep jumping. Take as long as you like, there's no hurry. Cheers, Sanjay.
+  {"name": "Sanjay", "jobs": ["B1", "G1", "W1"], "due": null, "priority": "A"}
+
+The back tyre is bald and needs replacing, my gears won't stay in place, and my brake pads are finished. I need it back for Monday.
+  {"name": null, "jobs": ["T2", "B2", "G1"], "due": "Monday", "priority": "A"}
+
+Hello, my name is Dev. The wheel needs straightening, and my gears won't stay in place. Can you do it by today?
+  {"name": "Dev", "jobs": ["G1", "W1"], "due": "today", "priority": "A"}
+
+Hi, Ruth here. I want the bike to have a full service. My speedometer has stopped. By Sunday, please.
+  {"name": "Ruth", "jobs": ["S1"], "due": "Sunday", "priority": "B"}
+
+Hello, my name is Abena. The gears are slipping when I climb hills. I rode over some glass and got a flat. The brakes need adjusting.
+  {"name": "Abena", "jobs": ["T1", "B1", "G1"], "due": null, "priority": "A"}
+
+The brakes work well. The saddle is torn. The wheel needs straightening. No rush with this one. Thanks, Pia
+  {"name": "Pia", "jobs": ["W1"], "due": null, "priority": "C"}
+
+Carla speaking. The brakes work well. I want to book a full service. My front wheel is buckled. It skips when I change gear. It has to be ready by Tuesday.
+  {"name": "Carla", "jobs": ["W1", "S1"], "due": "Tuesday", "priority": "B"}
+
+Hi, Selma here. I want the bike to have a full service. My chain is worn out. I'm collecting it today.
+  {"name": "Selma", "jobs": ["G2", "S1"], "due": "today", "priority": "A"}
+
+Abena speaking. I need a puncture mended. It has to be ready by Friday. Actually, Wednesday is better.
+  {"name": "Abena", "jobs": ["T1"], "due": "Wednesday", "priority": "B"}
+
+I'm Abena. I want the bike to have a full service. The back wheel isn't straight. No rush with this one.
+  {"name": "Abena", "jobs": ["W1", "S1"], "due": null, "priority": "C"}
+
+My old tyre is cracked, so I want a new one. No rush with this one.
+  {"name": null, "jobs": ["T2"], "due": null, "priority": "C"}
+
+I hit a kerb and bent the wheel. I'm in no rush.
+  {"name": null, "jobs": ["W1"], "due": null, "priority": "C"}
+
+Hello, my name is Kira. I want to book a full service, and the pads on my back brake need replacing. It has to be ready by Monday. Actually, Wednesday is better.
+  {"name": "Kira", "jobs": ["B2", "S1"], "due": "Wednesday", "priority": "A"}
+
+My bike lock is stuck. I need it back for Sunday.
+  {"name": null, "jobs": ["X0"], "due": "Sunday", "priority": "B"}
+
+Hey, Cyrus here! My chain is worn out. You'll have it from Sunday. It has to be ready by Friday.
+  {"name": "Cyrus", "jobs": ["G2"], "due": "Friday", "priority": "B"}
+
+Hi, Cyrus here, booking for my friend Bianca. The ticket is for Bianca. It's due its yearly full service. The rear wheel wobbles at speed. The pads on my back brake need replacing. You adjusted the gears last time. I'm riding on Saturday, so I need it by then.
+  {"name": "Bianca", "jobs": ["B2", "W1", "S1"], "due": "Saturday", "priority": "A"}
+
+Hey, Edith here! My old tyre is cracked, so I want a new one. I need it back for Saturday.
+  {"name": "Edith", "jobs": ["T2"], "due": "Saturday", "priority": "B"}
+
+Carla speaking. My chain is worn out. I'm riding on Wednesday, so I need it by then.
+  {"name": "Carla", "jobs": ["G2"], "due": "Wednesday", "priority": "B"}
+
+It skips when I change gear, and I'd like mudguards fitted. Can I collect it on Monday? Cheers, Oscar.
+  {"name": "Oscar", "jobs": ["G1"], "due": "Monday", "priority": "B"}
+
+My front wheel is buckled. The gears are slipping when I climb hills. My front tyre keeps losing air. Take as long as you like, there's no hurry.
+  {"name": null, "jobs": ["T1", "G1", "W1"], "due": null, "priority": "C"}
+
+Good morning, it's Igor. The gears need tuning. The chain is rusty and I want a new one. The tread has worn away, so I need a new tyre. No rush with this one.
+  {"name": "Igor", "jobs": ["T2", "G1", "G2"], "due": null, "priority": "C"}
+
+I'm Bianca. It's time for a full service, and the rear wheel wobbles at speed. I'm riding on Tuesday, so I need it by then.
+  {"name": "Bianca", "jobs": ["W1", "S1"], "due": "Tuesday", "priority": "B"}
+
+Sanjay speaking. I'd like mudguards fitted. The gears need tuning. No rush with this one.
+  {"name": "Sanjay", "jobs": ["G1"], "due": null, "priority": "C"}
+
+I'm Yara. I want the bike to have a full service, and the gears are slipping when I climb hills. Take as long as you like, there's no hurry.
+  {"name": "Yara", "jobs": ["S1"], "due": null, "priority": "C"}
+
+Hi, Selma here. The brakes need adjusting. My speedometer has stopped. I need it back for Wednesday.
+  {"name": "Selma", "jobs": ["B1"], "due": "Wednesday", "priority": "A"}
+
+Good morning, it's Yara. It's due its yearly full service. Take as long as you like, there's no hurry.
+  {"name": "Yara", "jobs": ["S1"], "due": null, "priority": "C"}
+
+Good morning, it's Vera. The back tyre has a puncture.
+  {"name": "Vera", "jobs": ["T1"], "due": null, "priority": "B"}
+
+Good morning, it's Dev. I want a new chain put on. The brakes need adjusting. I'm collecting it tomorrow.
+  {"name": "Dev", "jobs": ["B1", "G2"], "due": "tomorrow", "priority": "A"}
+
+I hit a kerb and bent the wheel. I'm riding on Thursday, so I need it by then. Thanks, Isla
+  {"name": "Isla", "jobs": ["W1"], "due": "Thursday", "priority": "B"}
+
+Hello, my name is Bianca. The brake lever feels loose. I'm collecting it tomorrow.
+  {"name": "Bianca", "jobs": ["B1"], "due": "tomorrow", "priority": "A"}
+
+Hello, my name is Emil. I want to book a full service. I need it back for Sunday.
+  {"name": "Emil", "jobs": ["S1"], "due": "Sunday", "priority": "B"}
+
+Wanda speaking. My front tyre keeps losing air. I'm riding on Friday, so I need it by then.
+  {"name": "Wanda", "jobs": ["T1"], "due": "Friday", "priority": "B"}
+
+Hi, Olga here. I want the bike to have a full service. It has to be ready by Wednesday.
+  {"name": "Olga", "jobs": ["S1"], "due": "Wednesday", "priority": "B"}
+
+Alec speaking. My bike lock is stuck. Take as long as you like, there's no hurry.
+  {"name": "Alec", "jobs": ["X0"], "due": null, "priority": "C"}
+
+Hi, Kira here. I was going to ask for the full service, but do this instead: the gears need tuning. There's no rush.
+  {"name": "Kira", "jobs": ["G1"], "due": null, "priority": "C"}
+
+Hey, Tess here! I want the bike to have a full service, I'd like a new tyre on the front, and my gears won't stay in place. I need it back for Monday. No, wait, Thursday.
+  {"name": "Tess", "jobs": ["T2", "S1"], "due": "Thursday", "priority": "B"}
+
+Hi, Wanda here. My back brake needs tightening, it skips when I change gear, and I want the bike to have a full service. You straightened the wheel in spring. There's no rush.
+  {"name": "Wanda", "jobs": ["S1"], "due": null, "priority": "A"}
+
+Good morning, it's Pia. My front tyre keeps losing air. You straightened the wheel in spring. No rush with this one.
+  {"name": "Pia", "jobs": ["T1"], "due": null, "priority": "C"}
+
+Hello, my name is Pia. I was going to ask for the full service, but do this instead: there's a nail in my tyre and it's gone flat. Take as long as you like, there's no hurry.
+  {"name": "Pia", "jobs": ["T1"], "due": null, "priority": "C"}
+
+My bike lock is stuck. I'm in no rush.
+  {"name": null, "jobs": ["X0"], "due": null, "priority": "C"}
+
+Hey, Hamid here! I was going to ask for the new tyre, but do this instead: I want the bike to have a full service. No rush with this one.
+  {"name": "Hamid", "jobs": ["S1"], "due": null, "priority": "C"}
+
+Hamid speaking. My brake pads are finished, I want to book a full service, and I want a bottle holder put on. I'm in no rush.
+  {"name": "Hamid", "jobs": ["B2", "S1"], "due": null, "priority": "A"}
+
+I'm Sanjay. It's time for a full service. It skips when I change gear. The tread has worn away, so I need a new tyre. Take as long as you like, there's no hurry.
+  {"name": "Sanjay", "jobs": ["T2", "S1"], "due": null, "priority": "C"}
+
+I'd like a mirror added. My name's Milo.
+  {"name": "Milo", "jobs": ["X0"], "due": null, "priority": "B"}
+
+I'm Milo. I'd like to have a full service done. You'll have it from Wednesday. It has to be ready by Tuesday.
+  {"name": "Milo", "jobs": ["S1"], "due": "Tuesday", "priority": "B"}
+
+Hi, Gita here. The brake pads are worn down. The gears are slipping when I climb hills. Can I collect it on Monday?
+  {"name": "Gita", "jobs": ["B2", "G1"], "due": "Monday", "priority": "A"}
+
+Hi, Emil here, booking for my friend Umar. The ticket is for Umar. You straightened the wheel in spring. I'd like the chain replaced. Take as long as you like, there's no hurry.
+  {"name": "Umar", "jobs": ["G2"], "due": null, "priority": "C"}
+
+Hi, Joan here. My chain is worn out, and my speedometer has stopped. I need it back tomorrow.
+  {"name": "Joan", "jobs": ["G2"], "due": "tomorrow", "priority": "A"}
+
+I'm Selma. My front tyre keeps losing air. Take as long as you like, there's no hurry.
+  {"name": "Selma", "jobs": ["T1"], "due": null, "priority": "C"}
+
+I'm Carla. The chain is rusty and I want a new one. No rush with this one.
+  {"name": "Carla", "jobs": ["G2"], "due": null, "priority": "C"}
+
+Hey, Nadia here! The handlebar grip has come off, the back wheel isn't straight, and I want the back tyre swapped for a new one. Can I collect it on Sunday?
+  {"name": "Nadia", "jobs": ["T2", "W1"], "due": "Sunday", "priority": "B"}
+
+I rode over some glass and got a flat. No rush with this one.
+  {"name": null, "jobs": ["T1"], "due": null, "priority": "C"}
+
+The rear wheel wobbles at speed, and my chain is worn out. It has to be ready by Thursday. From Noel
+  {"name": "Noel", "jobs": ["G2", "W1"], "due": "Thursday", "priority": "B"}
+
+Hello, my name is Kira. The brakes work well. The back wheel isn't straight. The gears keep jumping. Can you do it by tomorrow?
+  {"name": "Kira", "jobs": ["G1", "W1"], "due": "tomorrow", "priority": "A"}
+
+Hello, my name is Wanda. I rode over some glass and got a flat, my front wheel is buckled, and I want to book a full service. I'm in no rush.
+  {"name": "Wanda", "jobs": ["T1", "W1", "S1"], "due": null, "priority": "C"}
+
+Hey, Rafael here! I want the bike to have a full service, and I'd like mudguards fitted. I'm in no rush.
+  {"name": "Rafael", "jobs": ["S1"], "due": null, "priority": "C"}
+
+My gears won't stay in place. My old tyre is cracked, so I want a new one. My back brake needs tightening.
+  {"name": null, "jobs": ["T2", "B1", "G1"], "due": null, "priority": "A"}
+
+It's time for a full service. I'd like a new tyre on the front. I'm in no rush. From Lars
+  {"name": "Lars", "jobs": ["T2", "S1"], "due": null, "priority": "C"}
+
+Hello, my name is Heidi. The brake lever feels loose. It's due its yearly full service. I want a new chain put on. The tyres are in good shape. I need it back today.
+  {"name": "Heidi", "jobs": ["G2", "S1"], "due": "today", "priority": "A"}
+
+Good morning, it's Wanda. It's time for a full service. I hit a kerb and bent the wheel. It has to be ready by Tuesday.
+  {"name": "Wanda", "jobs": ["W1", "S1"], "due": "Tuesday", "priority": "B"}
+
+I want the bike to have a full service. The brakes work well. There's no rush.
+  {"name": null, "jobs": ["S1"], "due": null, "priority": "C"}
+
+Hi, Hamid here. The gears are slipping when I climb hills, and the brakes catch on the rim. Can I collect it on Sunday?
+  {"name": "Hamid", "jobs": ["B1", "G1"], "due": "Sunday", "priority": "A"}
+
+The brake lever feels loose, and the rear wheel wobbles at speed. There's no rush. Cheers, Joan.
+  {"name": "Joan", "jobs": ["B1", "W1"], "due": null, "priority": "A"}
+
+Hi, Vera here. The brakes work well. It's due its yearly full service. The gears are slipping when I climb hills. No rush with this one.
+  {"name": "Vera", "jobs": ["S1"], "due": null, "priority": "C"}
+
+Hey, Lars here! My front wheel is buckled. It's time for a full service. My chain is worn out. There's no rush.
+  {"name": "Lars", "jobs": ["G2", "W1", "S1"], "due": null, "priority": "C"}
+
+Good morning, it's Zane. I was going to ask for the new tyre, but do this instead: the gears are slipping when I climb hills. Can I collect it on Sunday?
+  {"name": "Zane", "jobs": ["G1"], "due": "Sunday", "priority": "B"}
+
+My front tyre keeps losing air. The back wheel isn't straight. It has to be ready today.
+  {"name": null, "jobs": ["T1", "W1"], "due": "today", "priority": "A"}
+
+Good morning, it's Lars. The gears need tuning. I rode over some glass and got a flat. There's no rush.
+  {"name": "Lars", "jobs": ["T1", "G1"], "due": null, "priority": "C"}
+
+Cyrus speaking. It's time for a full service, and it skips when I change gear. I'm in no rush.
+  {"name": "Cyrus", "jobs": ["S1"], "due": null, "priority": "C"}
+
+I'm Cyrus. I was going to ask for the new chain, but do this instead: the saddle is torn. You'll have it from Saturday. It has to be ready by Wednesday.
+  {"name": "Cyrus", "jobs": ["X0"], "due": "Wednesday", "priority": "B"}
+
+Hi, Noel here. I was going to ask for the new chain, but do this instead: the rear wheel wobbles at speed. No rush with this one.
+  {"name": "Noel", "jobs": ["W1"], "due": null, "priority": "C"}
+
+Hello, my name is Umar. I rode over some glass and got a flat. I'm in no rush.
+  {"name": "Umar", "jobs": ["T1"], "due": null, "priority": "C"}
+
+It's due its yearly full service. The saddle is torn. You adjusted the gears last time. Take as long as you like, there's no hurry. My name's Joan.
+  {"name": "Joan", "jobs": ["S1"], "due": null, "priority": "C"}
+
+Felix speaking. My brake pads are finished. No rush with this one.
+  {"name": "Felix", "jobs": ["B2"], "due": null, "priority": "A"}
+
+The saddle is torn. No rush with this one.
+  {"name": null, "jobs": ["X0"], "due": null, "priority": "C"}
+
+Good morning, it's Cyrus. The gears are slipping when I climb hills, and my front brake is rubbing on the wheel. I need it back for Saturday. No, wait, Thursday.
+  {"name": "Cyrus", "jobs": ["B1", "G1"], "due": "Thursday", "priority": "A"}
+
+I'm Pia. The handlebar grip has come off. There's no rush.
+  {"name": "Pia", "jobs": ["X0"], "due": null, "priority": "C"}
+
+Good morning, it's Quinn. My gears won't stay in place. You changed my brake pads last month. Can you do it by tomorrow?
+  {"name": "Quinn", "jobs": ["G1"], "due": "tomorrow", "priority": "A"}
+
+Igor speaking. My old tyre is cracked, so I want a new one, and I'd like mudguards fitted. No rush with this one.
+  {"name": "Igor", "jobs": ["T2"], "due": null, "priority": "C"}
+
+I'm Jamal. I was going to ask for the new chain, but do this instead: the rear wheel wobbles at speed. It has to be ready by Sunday.
+  {"name": "Jamal", "jobs": ["W1"], "due": "Sunday", "priority": "B"}
+
+My chain is worn out. My front tyre keeps losing air. No rush with this one.
+  {"name": null, "jobs": ["T1", "G2"], "due": null, "priority": "C"}
+
+Hi, Vera here, booking for my friend Dev. The ticket is for Dev. I want to book a full service. The pads on my back brake need replacing. There's no rush.
+  {"name": "Dev", "jobs": ["B2", "S1"], "due": null, "priority": "A"}
+
+The tread has worn away, so I need a new tyre. It has to be ready by Saturday.
+  {"name": null, "jobs": ["T2"], "due": "Saturday", "priority": "B"}
+
+I want the brake pads changed. It's due its yearly full service. I need it back for Thursday. No, wait, Tuesday. Thanks, Dev
+  {"name": "Dev", "jobs": ["B2", "S1"], "due": "Tuesday", "priority": "A"}
+
+The chain has snapped. There's no rush. My name's Joan.
+  {"name": "Joan", "jobs": ["G2"], "due": null, "priority": "C"}
+
+I was going to ask for the new tyre, but do this instead: I hit a kerb and bent the wheel. You adjusted the gears last time. I'm in no rush. Thanks, Lars
+  {"name": "Lars", "jobs": ["W1"], "due": null, "priority": "C"}
+
+Hello, my name is Sanjay. My old tyre is cracked, so I want a new one. I want the bike to have a full service. By Thursday, please.
+  {"name": "Sanjay", "jobs": ["T2", "S1"], "due": "Thursday", "priority": "B"}
+
+I'm Tariq. You straightened the wheel in spring. My chain is worn out, the tread has worn away, so I need a new tyre, and I'd like new brake pads fitted.
+  {"name": "Tariq", "jobs": ["T2", "B2", "G2"], "due": null, "priority": "A"}
+
+Good morning, it's Yara. There's a nail in my tyre and it's gone flat. Can I collect it on Thursday?
+  {"name": "Yara", "jobs": ["T1"], "due": "Thursday", "priority": "B"}
+
+I'm Umar. The back wheel isn't straight, my front tyre keeps losing air, and the brake lever feels loose. I'm riding on Tuesday, so I need it by then.
+  {"name": "Umar", "jobs": ["T1", "B1", "W1"], "due": "Tuesday", "priority": "A"}
+
+Lila speaking. I was going to ask for the full service, but do this instead: the gears need tuning. Can I collect it on Sunday?
+  {"name": "Lila", "jobs": ["G1"], "due": "Sunday", "priority": "B"}
+
+Hi, Isla here. I'd like to have a full service done. The back wheel isn't straight. By Tuesday, please.
+  {"name": "Isla", "jobs": ["W1", "S1"], "due": "Tuesday", "priority": "B"}
+
+The gears are slipping when I climb hills. It's time for a full service. It has to be ready today. Cheers, Alec.
+  {"name": "Alec", "jobs": ["S1"], "due": "today", "priority": "A"}
+
+My chain is worn out. I need it back for Wednesday. Cheers, Ruth.
+  {"name": "Ruth", "jobs": ["G2"], "due": "Wednesday", "priority": "B"}
+
+Hey, Tariq here! It's due its yearly full service, and my front wheel is buckled. It has to be ready by Thursday.
+  {"name": "Tariq", "jobs": ["W1", "S1"], "due": "Thursday", "priority": "B"}
+
+Hi, Sanjay here, booking for my friend Jamal. The ticket is for Jamal. I want to book a full service. There's no rush.
+  {"name": "Jamal", "jobs": ["S1"], "due": null, "priority": "C"}
+
+Hey, Bruno here! The gears are slipping when I climb hills, and the back tyre is bald and needs replacing. It has to be ready by Sunday.
+  {"name": "Bruno", "jobs": ["T2", "G1"], "due": "Sunday", "priority": "B"}
+
+Good morning, it's Oscar. The chain is rusty and I want a new one. My front tyre keeps losing air. There's no rush.
+  {"name": "Oscar", "jobs": ["T1", "G2"], "due": null, "priority": "C"}
+
+Hey, Abena here! The back wheel isn't straight. No rush with this one.
+  {"name": "Abena", "jobs": ["W1"], "due": null, "priority": "C"}
+
+Hi, Lars here. The brakes need adjusting, the gears need tuning, and my speedometer has stopped.
+  {"name": "Lars", "jobs": ["B1", "G1"], "due": null, "priority": "A"}
+
+Hello, my name is Isla. I want to book a full service. I'd like a new tyre on the front. It has to be ready today.
+  {"name": "Isla", "jobs": ["T2", "S1"], "due": "today", "priority": "A"}
+
+Hi, Nadia here. I want the bike to have a full service, the gears keep jumping, and the wheel needs straightening. No rush with this one.
+  {"name": "Nadia", "jobs": ["W1", "S1"], "due": null, "priority": "C"}
+
+I want the bike to have a full service, the chain has snapped, and the gears keep jumping. Take as long as you like, there's no hurry. Cheers, Carla.
+  {"name": "Carla", "jobs": ["G2", "S1"], "due": null, "priority": "C"}
+
+I'd like to have a full service done. I can bring it in on Monday, and I need it back for Tuesday.
+  {"name": null, "jobs": ["S1"], "due": "Tuesday", "priority": "B"}
+
+The brakes work well. I was going to ask for the full service, but do this instead: the tread has worn away, so I need a new tyre. I'm in no rush.
+  {"name": null, "jobs": ["T2"], "due": null, "priority": "C"}
+
+My front wheel is buckled. I'm in no rush.
+  {"name": null, "jobs": ["W1"], "due": null, "priority": "C"}
+
+Sanjay speaking. It's time for a full service, and the back wheel isn't straight. I need it back for Monday.
+  {"name": "Sanjay", "jobs": ["W1", "S1"], "due": "Monday", "priority": "B"}
+
+My speedometer has stopped. Take as long as you like, there's no hurry.
+  {"name": null, "jobs": ["X0"], "due": null, "priority": "C"}
+
+Hi, Carla here, booking for my friend Jamal. The ticket is for Jamal. The back tyre is bald and needs replacing, and my gears won't stay in place. The brakes work well. It has to be ready by Monday. Actually, Friday is better.
+  {"name": "Jamal", "jobs": ["T2", "G1"], "due": "Friday", "priority": "B"}
+
+I'd like mudguards fitted. It has to be ready by Friday. Cheers, Isla.
+  {"name": "Isla", "jobs": ["X0"], "due": "Friday", "priority": "B"}
+
+I'm Hamid. My gears won't stay in place. I'd like mudguards fitted. I'd like a new tyre on the front. It has to be ready today.
+  {"name": "Hamid", "jobs": ["T2", "G1"], "due": "today", "priority": "A"}
+
+Good morning, it's Alec. There's a nail in my tyre and it's gone flat. The brakes catch on the rim. I can bring it in on Tuesday, and I need it back for Thursday.
+  {"name": "Alec", "jobs": ["T1", "B1"], "due": "Thursday", "priority": "A"}
+
+I'm Gita. It's due its yearly full service. I need it back for Wednesday.
+  {"name": "Gita", "jobs": ["S1"], "due": "Wednesday", "priority": "B"}
+
+Hi, Selma here, booking for my friend Dev. The ticket is for Dev. The back wheel isn't straight. I want the bike to have a full service. My old tyre is cracked, so I want a new one. It has to be ready by Tuesday.
+  {"name": "Dev", "jobs": ["T2", "W1", "S1"], "due": "Tuesday", "priority": "B"}
+
+Hello, my name is Felix. The back tyre has a puncture. There's no rush.
+  {"name": "Felix", "jobs": ["T1"], "due": null, "priority": "C"}
+
+I need a puncture mended. Can you do it by tomorrow? Cheers, Igor.
+  {"name": "Igor", "jobs": ["T1"], "due": "tomorrow", "priority": "A"}
+
+I'm Selma. I'd like to have a full service done, the back wheel isn't straight, and the chain is rusty and I want a new one. There's no rush.
+  {"name": "Selma", "jobs": ["G2", "W1", "S1"], "due": null, "priority": "C"}
+
+The back tyre has a puncture. I'm riding on Sunday, so I need it by then.
+  {"name": null, "jobs": ["T1"], "due": "Sunday", "priority": "B"}
+
+Hey, Vera here! You adjusted the gears last time. I want to book a full service, and the rear wheel wobbles at speed. It has to be ready by Sunday.
+  {"name": "Vera", "jobs": ["W1", "S1"], "due": "Sunday", "priority": "B"}
+
+The chain is rusty and I want a new one. My gears won't stay in place. No rush with this one. My name's Vera.
+  {"name": "Vera", "jobs": ["G1", "G2"], "due": null, "priority": "C"}
+
+Umar calling about my daughter Sanjay's bike. Put it under Sanjay, please. The chain has snapped, and I rode over some glass and got a flat. Take as long as you like, there's no hurry.
+  {"name": "Sanjay", "jobs": ["T1", "G2"], "due": null, "priority": "C"}
+
+Hello, my name is Heidi. I want to book a full service, my brake pads are finished, and I'd like mudguards fitted. By Friday, please.
+  {"name": "Heidi", "jobs": ["B2", "S1"], "due": "Friday", "priority": "A"}
+
+Milo calling about my daughter Lila's bike. Put it under Lila, please. I hit a kerb and bent the wheel.
+  {"name": "Lila", "jobs": ["W1"], "due": null, "priority": "B"}
+
+Hi, Lila here. It's time for a full service, and the wheel needs straightening.
+  {"name": "Lila", "jobs": ["W1", "S1"], "due": null, "priority": "B"}
+
+Good morning, it's Pia. I want to book a full service. I want a new chain put on. It has to be ready by Friday.
+  {"name": "Pia", "jobs": ["G2", "S1"], "due": "Friday", "priority": "B"}
+
+Farah speaking. The tyres are in good shape. It skips when I change gear. It's due its yearly full service. The chain has snapped. Can I collect it on Friday?
+  {"name": "Farah", "jobs": ["G2", "S1"], "due": "Friday", "priority": "B"}
+
+It's time for a full service, and the gears need tuning. I'm in no rush.
+  {"name": null, "jobs": ["S1"], "due": null, "priority": "C"}
+
+Hi, Carla here. Nothing is wrong with the chain. I want the back tyre swapped for a new one, and I'd like new brake pads fitted. Take as long as you like, there's no hurry.
+  {"name": "Carla", "jobs": ["T2", "B2"], "due": null, "priority": "A"}
+
+My speedometer has stopped. I'm in no rush.
+  {"name": null, "jobs": ["X0"], "due": null, "priority": "C"}
+
+Hi, Xavier here. I want the bike to have a full service. The gears need tuning. I'm in no rush.
+  {"name": "Xavier", "jobs": ["S1"], "due": null, "priority": "C"}
+
+Hello, my name is Lila. I'd like to have a full service done. The chain has snapped. I'm in no rush.
+  {"name": "Lila", "jobs": ["G2", "S1"], "due": null, "priority": "C"}
+
+You adjusted the gears last time. The back tyre has a puncture. I'm riding on Sunday, so I need it by then.
+  {"name": null, "jobs": ["T1"], "due": "Sunday", "priority": "B"}
+
+Hi, Lila here, booking for my friend Felix. The ticket is for Felix. The back tyre has a puncture. I need it back for Saturday.
+  {"name": "Felix", "jobs": ["T1"], "due": "Saturday", "priority": "B"}
+
+I need a puncture mended, I'd like a mirror added, and the gears need tuning. Take as long as you like, there's no hurry. Cheers, Sanjay.
+  {"name": "Sanjay", "jobs": ["T1", "G1"], "due": null, "priority": "C"}
+
+I'm Emil. You straightened the wheel in spring. I want to book a full service. I'd like the chain replaced. No rush with this one.
+  {"name": "Emil", "jobs": ["G2", "S1"], "due": null, "priority": "C"}
+
+Hello, my name is Umar. I'd like the chain replaced. I'd like to have a full service done. I need it back for Wednesday. No, wait, Tuesday.
+  {"name": "Umar", "jobs": ["G2", "S1"], "due": "Tuesday", "priority": "B"}
+
+I'd like a new tyre on the front. No rush with this one. Cheers, Tess.
+  {"name": "Tess", "jobs": ["T2"], "due": null, "priority": "C"}
+
+Good morning, it's Hamid. I was going to ask for the new tyre, but do this instead: my pedal is cracked. By Monday, please.
+  {"name": "Hamid", "jobs": ["X0"], "due": "Monday", "priority": "B"}
+
+Hey, Jamal here! The wheel needs straightening, and the chain is rusty and I want a new one. It has to be ready today.
+  {"name": "Jamal", "jobs": ["G2", "W1"], "due": "today", "priority": "A"}
+
+Good morning, it's Lila. I want a new chain put on. I need it back for Friday.
+  {"name": "Lila", "jobs": ["G2"], "due": "Friday", "priority": "B"}
+
+Hi, Nadia here. I want the bike to have a full service, the back wheel isn't straight, and it skips when I change gear. Can you do it by today?
+  {"name": "Nadia", "jobs": ["W1", "S1"], "due": "today", "priority": "A"}
+
+I'm Tariq. The back wheel isn't straight. Take as long as you like, there's no hurry.
+  {"name": "Tariq", "jobs": ["W1"], "due": null, "priority": "C"}
+
+I'm Joan. There's a nail in my tyre and it's gone flat. The brakes work well. No rush with this one.
+  {"name": "Joan", "jobs": ["T1"], "due": null, "priority": "C"}
+
+Good morning, it's Sanjay. I want the brake pads changed. It has to be ready today.
+  {"name": "Sanjay", "jobs": ["B2"], "due": "today", "priority": "A"}
+
+Hello, my name is Oscar. Nothing is wrong with the chain. There's a nail in my tyre and it's gone flat. Can you do it by today?
+  {"name": "Oscar", "jobs": ["T1"], "due": "today", "priority": "A"}
+
+Hello, my name is Jamal. I rode over some glass and got a flat, and the chain has snapped. Can I collect it on Friday?
+  {"name": "Jamal", "jobs": ["T1", "G2"], "due": "Friday", "priority": "B"}
+
+I want a new chain put on, I want to book a full service, and I need a puncture mended. No rush with this one. Thanks, Felix
+  {"name": "Felix", "jobs": ["T1", "G2", "S1"], "due": null, "priority": "C"}
+
+Hello, my name is Zane. I'd like new brake pads fitted. It has to be ready tomorrow.
+  {"name": "Zane", "jobs": ["B2"], "due": "tomorrow", "priority": "A"}
+
+Hello, my name is Carla. The rear wheel wobbles at speed, the brake pads are worn down, and the brake lever feels loose. It has to be ready tomorrow.
+  {"name": "Carla", "jobs": ["B1", "B2", "W1"], "due": "tomorrow", "priority": "A"}
+
+I'm Carla. My front brake is rubbing on the wheel.
+  {"name": "Carla", "jobs": ["B1"], "due": null, "priority": "A"}
+
+My bike lock is stuck. I'm in no rush. My name's Bianca.
+  {"name": "Bianca", "jobs": ["X0"], "due": null, "priority": "C"}
+
+It's due its yearly full service, and the back tyre is bald and needs replacing. There's no rush. Cheers, Isla.
+  {"name": "Isla", "jobs": ["T2", "S1"], "due": null, "priority": "C"}
+
+I want a bottle holder put on. My brake pads are finished. The tread has worn away, so I need a new tyre. Nothing is wrong with the chain. I need it back for Wednesday. No, wait, Thursday. Thanks, Joan
+  {"name": "Joan", "jobs": ["T2", "B2"], "due": "Thursday", "priority": "A"}
+
+I'm Igor. The gears keep jumping. I'd like the chain replaced. The handlebar grip has come off. There's no rush.
+  {"name": "Igor", "jobs": ["G1", "G2"], "due": null, "priority": "C"}
+
+Hi, Jamal here. The back wheel isn't straight. I need it back for Thursday.
+  {"name": "Jamal", "jobs": ["W1"], "due": "Thursday", "priority": "B"}
+
+It's due its yearly full service. The chain is rusty and I want a new one. The brakes need adjusting. It has to be ready by Sunday. Actually, Tuesday is better.
+  {"name": null, "jobs": ["G2", "S1"], "due": "Tuesday", "priority": "A"}
+
+I want the back tyre swapped for a new one. Take as long as you like, there's no hurry.
+  {"name": null, "jobs": ["T2"], "due": null, "priority": "C"}
+
+Tess speaking. My speedometer has stopped. I can bring it in on Tuesday, and I need it back for Monday.
+  {"name": "Tess", "jobs": ["X0"], "due": "Monday", "priority": "B"}
+
+Carla speaking. It's due its yearly full service, and my back brake needs tightening. It has to be ready by Monday.
+  {"name": "Carla", "jobs": ["S1"], "due": "Monday", "priority": "A"}
+
+I'm Carla. I was going to ask for the full service, but do this instead: the chain has snapped. Take as long as you like, there's no hurry.
+  {"name": "Carla", "jobs": ["G2"], "due": null, "priority": "C"}
+
+Hi, Noel here. The back tyre has a puncture. I'm riding on Wednesday, so I need it by then.
+  {"name": "Noel", "jobs": ["T1"], "due": "Wednesday", "priority": "B"}
+
+Jamal speaking. The back wheel isn't straight. No rush with this one.
+  {"name": "Jamal", "jobs": ["W1"], "due": null, "priority": "C"}
+
+Hey, Felix here! I was going to ask for the new chain, but do this instead: I want a bottle holder put on. It has to be ready by Sunday.
+  {"name": "Felix", "jobs": ["X0"], "due": "Sunday", "priority": "B"}
+
+I'm Felix. I want the back tyre swapped for a new one, I want a bottle holder put on, and my front brake is rubbing on the wheel. Can you do it by tomorrow?
+  {"name": "Felix", "jobs": ["T2", "B1"], "due": "tomorrow", "priority": "A"}
+
+It's due its yearly full service, and the brakes catch on the rim. It has to be ready by Saturday. Actually, Sunday is better.
+  {"name": null, "jobs": ["S1"], "due": "Sunday", "priority": "A"}
+
+The gears keep jumping. I'd like new brake pads fitted. You straightened the wheel in spring. By Saturday, please. My name's Dev.
+  {"name": "Dev", "jobs": ["B2", "G1"], "due": "Saturday", "priority": "A"}
+
+Yara speaking. The brakes work well. I want the bike to have a full service, and my chain is worn out. There's no rush.
+  {"name": "Yara", "jobs": ["G2", "S1"], "due": null, "priority": "C"}
+
+Hey, Lila here! It's due its yearly full service, and the rear wheel wobbles at speed. You changed my brake pads last month.
+  {"name": "Lila", "jobs": ["W1", "S1"], "due": null, "priority": "B"}
+
+I'm Dev. I want the back tyre swapped for a new one. I need it back for Wednesday.
+  {"name": "Dev", "jobs": ["T2"], "due": "Wednesday", "priority": "B"}
+
+Hey, Oscar here! The brakes catch on the rim. I hit a kerb and bent the wheel. I need a puncture mended. By Sunday, please.
+  {"name": "Oscar", "jobs": ["T1", "B1", "W1"], "due": "Sunday", "priority": "A"}
+
+Joan calling about my daughter Umar's bike. Put it under Umar, please. I was going to ask for the new chain, but do this instead: I want the brake pads changed. It has to be ready by Monday.
+  {"name": "Umar", "jobs": ["B2"], "due": "Monday", "priority": "A"}
+
+Isla speaking. I hit a kerb and bent the wheel, my gears won't stay in place, and I want the brake pads changed. No rush with this one.
+  {"name": "Isla", "jobs": ["B2", "G1", "W1"], "due": null, "priority": "A"}
+
+Hey, Edith here! My bike lock is stuck. I'm collecting it today.
+  {"name": "Edith", "jobs": ["X0"], "due": "today", "priority": "A"}
+
+Good morning, it's Lars. I want the bike to have a full service, I'd like the chain replaced, and the brake pads are worn down. You'll have it from Friday. It has to be ready by Thursday.
+  {"name": "Lars", "jobs": ["B2", "G2", "S1"], "due": "Thursday", "priority": "A"}
+
+I'm Gita. My brake pads are finished, the back tyre is bald and needs replacing, and the chain is rusty and I want a new one. Can you do it by tomorrow?
+  {"name": "Gita", "jobs": ["T2", "B2", "G2"], "due": "tomorrow", "priority": "A"}
+
+Alec calling about my daughter Zane's bike. Put it under Zane, please. I'd like a new tyre on the front. I hit a kerb and bent the wheel. I'm riding on Sunday, so I need it by then.
+  {"name": "Zane", "jobs": ["T2", "W1"], "due": "Sunday", "priority": "B"}
+
+I want a new chain put on. You straightened the wheel in spring. Can I collect it on Tuesday? Thanks, Wanda
+  {"name": "Wanda", "jobs": ["G2"], "due": "Tuesday", "priority": "B"}
+
+Hello, my name is Selma. My front wheel is buckled.
+  {"name": "Selma", "jobs": ["W1"], "due": null, "priority": "B"}
+
+Hey, Selma here! I was going to ask for the new chain, but do this instead: I want to book a full service. Take as long as you like, there's no hurry.
+  {"name": "Selma", "jobs": ["S1"], "due": null, "priority": "C"}
+
+Hi, Vera here, booking for my friend Bruno. The ticket is for Bruno. I want the bike to have a full service. Can I collect it on Thursday?
+  {"name": "Bruno", "jobs": ["S1"], "due": "Thursday", "priority": "B"}
+
+Hey, Heidi here! I'd like to have a full service done, and I want a new chain put on. I'm collecting it today.
+  {"name": "Heidi", "jobs": ["G2", "S1"], "due": "today", "priority": "A"}
+
+Hello, my name is Zane. My speedometer has stopped. I want the back tyre swapped for a new one. It has to be ready by Monday.
+  {"name": "Zane", "jobs": ["T2"], "due": "Monday", "priority": "B"}
+
+Hi, Sanjay here. The back tyre has a puncture. I'm in no rush.
+  {"name": "Sanjay", "jobs": ["T1"], "due": null, "priority": "C"}
+
+Hi, Dev here. It's time for a full service. I'd like new brake pads fitted. There's no rush.
+  {"name": "Dev", "jobs": ["B2", "S1"], "due": null, "priority": "A"}
+
+I'm Tess. The brakes need adjusting. I need it back for Tuesday.
+  {"name": "Tess", "jobs": ["B1"], "due": "Tuesday", "priority": "A"}
+
+Hi, Bruno here, booking for my friend Abena. The ticket is for Abena. It's due its yearly full service, I want a new chain put on, and the gears need tuning. I need it back for Saturday. No, wait, Tuesday.
+  {"name": "Abena", "jobs": ["G2", "S1"], "due": "Tuesday", "priority": "B"}
+
+I'm Lars. The pads on my back brake need replacing. No rush with this one.
+  {"name": "Lars", "jobs": ["B2"], "due": null, "priority": "A"}
+
+I'm Gita. The saddle is torn.
+  {"name": "Gita", "jobs": ["X0"], "due": null, "priority": "B"}
+
+I'm Tariq. The gears need tuning. I need it back for Sunday.
+  {"name": "Tariq", "jobs": ["G1"], "due": "Sunday", "priority": "B"}
+
+Hey, Dev here! My front brake is rubbing on the wheel. You straightened the wheel in spring. Take as long as you like, there's no hurry.
+  {"name": "Dev", "jobs": ["B1"], "due": null, "priority": "A"}
+
+Igor speaking. The chain is rusty and I want a new one. My front wheel is buckled. It has to be ready today.
+  {"name": "Igor", "jobs": ["G2", "W1"], "due": "today", "priority": "A"}
+
+My speedometer has stopped. I hit a kerb and bent the wheel. I need it back for Saturday. Thanks, Bruno
+  {"name": "Bruno", "jobs": ["W1"], "due": "Saturday", "priority": "B"}
+
+I'm Gita. I'd like mudguards fitted. The gears keep jumping. It has to be ready by Monday.
+  {"name": "Gita", "jobs": ["G1"], "due": "Monday", "priority": "B"}
+
+It skips when I change gear, and I'd like new brake pads fitted. I'm riding on Tuesday, so I need it by then. Thanks, Heidi
+  {"name": "Heidi", "jobs": ["B2", "G1"], "due": "Tuesday", "priority": "A"}
+
+Hello, my name is Tariq. I want to book a full service, and my old tyre is cracked, so I want a new one. You adjusted the gears last time. I'm in no rush.
+  {"name": "Tariq", "jobs": ["T2", "S1"], "due": null, "priority": "C"}
+
+Emil speaking. I want to book a full service, and my back brake needs tightening. It has to be ready by Monday.
+  {"name": "Emil", "jobs": ["S1"], "due": "Monday", "priority": "A"}
+
+I'm Quinn. I need a puncture mended, and the rear wheel wobbles at speed. Nothing is wrong with the chain. I'm in no rush.
+  {"name": "Quinn", "jobs": ["T1", "W1"], "due": null, "priority": "C"}
+
+Lila speaking. You straightened the wheel in spring. I was going to ask for the new tyre, but do this instead: I'd like new brake pads fitted. It has to be ready by Saturday.
+  {"name": "Lila", "jobs": ["B2"], "due": "Saturday", "priority": "A"}
+
+Hi, Gita here. The gears keep jumping. I'm riding on Wednesday, so I need it by then.
+  {"name": "Gita", "jobs": ["G1"], "due": "Wednesday", "priority": "B"}
+
+The back tyre has a puncture, and my front wheel is buckled. I need it back for Thursday. Cheers, Abena.
+  {"name": "Abena", "jobs": ["T1", "W1"], "due": "Thursday", "priority": "B"}
+
+I'm Ruth. The gears are slipping when I climb hills. I want the bike to have a full service. My front brake is rubbing on the wheel. I need it back today.
+  {"name": "Ruth", "jobs": ["S1"], "due": "today", "priority": "A"}
+
+I'm Pia. The brakes catch on the rim. I'd like new brake pads fitted. My old tyre is cracked, so I want a new one. It has to be ready by Friday.
+  {"name": "Pia", "jobs": ["T2", "B1", "B2"], "due": "Friday", "priority": "A"}
+
+Hey, Alec here! The pads on my back brake need replacing. Can you do it by today?
+  {"name": "Alec", "jobs": ["B2"], "due": "today", "priority": "A"}
+
+The chain is rusty and I want a new one, there's a nail in my tyre and it's gone flat, and the gears keep jumping. I need it back for Saturday.
+  {"name": null, "jobs": ["T1", "G1", "G2"], "due": "Saturday", "priority": "B"}
+
+Hey, Abena here! It skips when I change gear. The rear wheel wobbles at speed. I'm riding on Thursday, so I need it by then.
+  {"name": "Abena", "jobs": ["G1", "W1"], "due": "Thursday", "priority": "B"}
+
+I hit a kerb and bent the wheel. There's a nail in my tyre and it's gone flat. You'll have it from Monday. It has to be ready by Tuesday.
+  {"name": null, "jobs": ["T1", "W1"], "due": "Tuesday", "priority": "B"}
+
+Good morning, it's Lars. I want the brake pads changed. The gears need tuning. It has to be ready tomorrow.
+  {"name": "Lars", "jobs": ["B2", "G1"], "due": "tomorrow", "priority": "A"}
+
+Hi, Hamid here. The brakes catch on the rim, I want the bike to have a full service, and the gears keep jumping. There's no rush.
+  {"name": "Hamid", "jobs": ["S1"], "due": null, "priority": "A"}
+
+I'm Igor. I'd like new brake pads fitted, and I'd like to have a full service done. It has to be ready tomorrow.
+  {"name": "Igor", "jobs": ["B2", "S1"], "due": "tomorrow", "priority": "A"}
+
+I'm Heidi. I'd like the chain replaced. Can you do it by tomorrow?
+  {"name": "Heidi", "jobs": ["G2"], "due": "tomorrow", "priority": "A"}
+
+My front brake is rubbing on the wheel. I'm riding on Wednesday, so I need it by then.
+  {"name": null, "jobs": ["B1"], "due": "Wednesday", "priority": "A"}
+
+Good morning, it's Yara. The back tyre has a puncture, and I'd like mudguards fitted. I need it back for Monday. No, wait, Thursday.
+  {"name": "Yara", "jobs": ["T1"], "due": "Thursday", "priority": "B"}
+
+I need a puncture mended. I'd like the chain replaced. There's no rush. Cheers, Isla.
+  {"name": "Isla", "jobs": ["T1", "G2"], "due": null, "priority": "C"}
+
+Hello, my name is Tess. I want the bike to have a full service. The brake pads are worn down. The brakes catch on the rim. It has to be ready by Saturday.
+  {"name": "Tess", "jobs": ["B2", "S1"], "due": "Saturday", "priority": "A"}
+
+Hello, my name is Vera. I need a puncture mended. Take as long as you like, there's no hurry.
+  {"name": "Vera", "jobs": ["T1"], "due": null, "priority": "C"}
+
+Tess calling about my daughter Selma's bike. Put it under Selma, please. It's time for a full service, and the brakes need adjusting. I need it back for Thursday.
+  {"name": "Selma", "jobs": ["S1"], "due": "Thursday", "priority": "A"}
+
+I'd like to have a full service done. The gears are slipping when I climb hills. The back wheel isn't straight. I'm riding on Sunday, so I need it by then.
+  {"name": null, "jobs": ["W1", "S1"], "due": "Sunday", "priority": "B"}
+
+Hey, Quinn here! I was going to ask for the new tyre, but do this instead: my front wheel is buckled. By Wednesday, please.
+  {"name": "Quinn", "jobs": ["W1"], "due": "Wednesday", "priority": "B"}
+
+Hey, Tariq here! It's time for a full service. My bike lock is stuck. The back tyre is bald and needs replacing. I need it back for Friday. No, wait, Tuesday.
+  {"name": "Tariq", "jobs": ["T2", "S1"], "due": "Tuesday", "priority": "B"}
+
+Jamal speaking. The chain has snapped. The handlebar grip has come off. Take as long as you like, there's no hurry.
+  {"name": "Jamal", "jobs": ["G2"], "due": null, "priority": "C"}
+
+The back wheel isn't straight. My gears won't stay in place. I need it back for Wednesday. No, wait, Tuesday. Thanks, Umar
+  {"name": "Umar", "jobs": ["G1", "W1"], "due": "Tuesday", "priority": "B"}
+
+Hi, Alec here. I want the bike to have a full service, and my front brake is rubbing on the wheel. You adjusted the gears last time. Take as long as you like, there's no hurry.
+  {"name": "Alec", "jobs": ["S1"], "due": null, "priority": "A"}
+
+Hello, my name is Bianca. The pads on my back brake need replacing. I'd like a new tyre on the front. My back brake needs tightening. I'm in no rush.
+  {"name": "Bianca", "jobs": ["T2", "B1", "B2"], "due": null, "priority": "A"}
+
+Hello, my name is Carla. You straightened the wheel in spring. I need a puncture mended. There's no rush.
+  {"name": "Carla", "jobs": ["T1"], "due": null, "priority": "C"}
+
+Good morning, it's Yara. The gears keep jumping. I'd like mudguards fitted. My brake pads are finished. Can you do it by today?
+  {"name": "Yara", "jobs": ["B2", "G1"], "due": "today", "priority": "A"}
+
+I hit a kerb and bent the wheel. Take as long as you like, there's no hurry.
+  {"name": null, "jobs": ["W1"], "due": null, "priority": "C"}
+
+Hello, my name is Xavier. It's due its yearly full service. Take as long as you like, there's no hurry.
+  {"name": "Xavier", "jobs": ["S1"], "due": null, "priority": "C"}
+
+I want to book a full service, and the pads on my back brake need replacing. No rush with this one.
+  {"name": null, "jobs": ["B2", "S1"], "due": null, "priority": "A"}
+
+Hey, Pia here! The chain has snapped. No rush with this one.
+  {"name": "Pia", "jobs": ["G2"], "due": null, "priority": "C"}
+
+Hello, my name is Noel. I want a new chain put on. My front wheel is buckled. It's time for a full service.
+  {"name": "Noel", "jobs": ["G2", "W1", "S1"], "due": null, "priority": "B"}
+
+Sanjay speaking. The tread has worn away, so I need a new tyre. I need it back tomorrow.
+  {"name": "Sanjay", "jobs": ["T2"], "due": "tomorrow", "priority": "A"}
+
+Nothing is wrong with the chain. I'd like to have a full service done. There's no rush. From Sanjay
+  {"name": "Sanjay", "jobs": ["S1"], "due": null, "priority": "C"}
+
+Umar speaking. You adjusted the gears last time. The back tyre is bald and needs replacing. I need it back for Saturday.
+  {"name": "Umar", "jobs": ["T2"], "due": "Saturday", "priority": "B"}
+
+Hi, Olga here, booking for my friend Felix. The ticket is for Felix. The brakes work well. I want the back tyre swapped for a new one, my gears won't stay in place, and it's time for a full service.
+  {"name": "Felix", "jobs": ["T2", "S1"], "due": null, "priority": "B"}
+
+Hello, my name is Selma. The rear wheel wobbles at speed, and I need a puncture mended. I need it back today.
+  {"name": "Selma", "jobs": ["T1", "W1"], "due": "today", "priority": "A"}
+
+Hey, Farah here! I want the bike to have a full service, and my brake pads are finished. It has to be ready by Sunday.
+  {"name": "Farah", "jobs": ["B2", "S1"], "due": "Sunday", "priority": "A"}
+
+Hi, Isla here. Nothing is wrong with the chain. My front tyre keeps losing air. I'm in no rush.
+  {"name": "Isla", "jobs": ["T1"], "due": null, "priority": "C"}
+
+It's time for a full service, and my bike lock is stuck. You changed my brake pads last month. Take as long as you like, there's no hurry.
+  {"name": null, "jobs": ["S1"], "due": null, "priority": "C"}
+
+Hi, Pia here. I want to book a full service. The chain has snapped. I'd like a mirror added. Can you do it by tomorrow?
+  {"name": "Pia", "jobs": ["G2", "S1"], "due": "tomorrow", "priority": "A"}
+
+Hello, my name is Pia. You adjusted the gears last time. My brake pads are finished, it's due its yearly full service, and my front tyre keeps losing air. No rush with this one.
+  {"name": "Pia", "jobs": ["T1", "B2", "S1"], "due": null, "priority": "A"}
+
+Hi, Dev here. My pedal is cracked. No rush with this one.
+  {"name": "Dev", "jobs": ["X0"], "due": null, "priority": "C"}
+
+Good morning, it's Oscar. My old tyre is cracked, so I want a new one, I hit a kerb and bent the wheel, and my pedal is cracked. There's no rush.
+  {"name": "Oscar", "jobs": ["T2", "W1"], "due": null, "priority": "C"}
+
+Hi, Hamid here. The rear wheel wobbles at speed, it's time for a full service, and I'd like the chain replaced. I need it back for Sunday. No, wait, Friday.
+  {"name": "Hamid", "jobs": ["G2", "W1", "S1"], "due": "Friday", "priority": "B"}
+
+The pads on my back brake need replacing. No rush with this one. My name's Isla.
+  {"name": "Isla", "jobs": ["B2"], "due": null, "priority": "A"}
+
+Rafael calling about my daughter Isla's bike. Put it under Isla, please. I'd like to have a full service done, and the chain has snapped. Can you do it by tomorrow?
+  {"name": "Isla", "jobs": ["G2", "S1"], "due": "tomorrow", "priority": "A"}
+
+Hi, Nadia here. It's time for a full service. The pads on my back brake need replacing. No rush with this one.
+  {"name": "Nadia", "jobs": ["B2", "S1"], "due": null, "priority": "A"}
+
+Good morning, it's Nadia. I want the bike to have a full service, and my front tyre keeps losing air. It has to be ready by Monday. Actually, Sunday is better.
+  {"name": "Nadia", "jobs": ["T1", "S1"], "due": "Sunday", "priority": "B"}
+
+It's time for a full service. My old tyre is cracked, so I want a new one. You'll have it from Tuesday. It has to be ready by Thursday.
+  {"name": null, "jobs": ["T2", "S1"], "due": "Thursday", "priority": "B"}
+
+Hello, my name is Quinn. The tyres are in good shape. My back brake needs tightening. There's no rush.
+  {"name": "Quinn", "jobs": ["B1"], "due": null, "priority": "A"}
+
+The wheel needs straightening. No rush with this one. Cheers, Oscar.
+  {"name": "Oscar", "jobs": ["W1"], "due": null, "priority": "C"}
+
+Hi, Nadia here. It's time for a full service. I rode over some glass and got a flat. It has to be ready today.
+  {"name": "Nadia", "jobs": ["T1", "S1"], "due": "today", "priority": "A"}
+
+I'm Cyrus. My front wheel is buckled. The brakes catch on the rim. It's due its yearly full service. Nothing is wrong with the chain. I'm collecting it today.
+  {"name": "Cyrus", "jobs": ["W1", "S1"], "due": "today", "priority": "A"}
+
+I was going to ask for the new chain, but do this instead: the wheel needs straightening. I'm in no rush.
+  {"name": null, "jobs": ["W1"], "due": null, "priority": "C"}
+
+Hi, Nadia here. My old tyre is cracked, so I want a new one. Can you do it by tomorrow?
+  {"name": "Nadia", "jobs": ["T2"], "due": "tomorrow", "priority": "A"}
+
+Good morning, it's Tariq. My brake pads are finished, and the brake lever feels loose. I'm in no rush.
+  {"name": "Tariq", "jobs": ["B1", "B2"], "due": null, "priority": "A"}
+
+Hello, my name is Rafael. I was going to ask for the new chain, but do this instead: the tread has worn away, so I need a new tyre. By Thursday, please.
+  {"name": "Rafael", "jobs": ["T2"], "due": "Thursday", "priority": "B"}
+
+Hey, Umar here! I'd like mudguards fitted. No rush with this one.
+  {"name": "Umar", "jobs": ["X0"], "due": null, "priority": "C"}
+
+Good morning, it's Yara. The gears keep jumping. I'd like to have a full service done. I'm in no rush.
+  {"name": "Yara", "jobs": ["S1"], "due": null, "priority": "C"}
+
+Hey, Tess here! The back tyre is bald and needs replacing. I want to book a full service. The back wheel isn't straight. There's no rush.
+  {"name": "Tess", "jobs": ["T2", "W1", "S1"], "due": null, "priority": "C"}
+
+Hello, my name is Pia. The tread has worn away, so I need a new tyre. I want a new chain put on. You straightened the wheel in spring. Take as long as you like, there's no hurry.
+  {"name": "Pia", "jobs": ["T2", "G2"], "due": null, "priority": "C"}
+
+My front brake is rubbing on the wheel. By Sunday, please. My name's Yara.
+  {"name": "Yara", "jobs": ["B1"], "due": "Sunday", "priority": "A"}
+
+Hello, my name is Quinn. My pedal is cracked, and I need a puncture mended. There's no rush.
+  {"name": "Quinn", "jobs": ["T1"], "due": null, "priority": "C"}
+
+Hello, my name is Cyrus. I want a new chain put on, my pedal is cracked, and I rode over some glass and got a flat. Take as long as you like, there's no hurry.
+  {"name": "Cyrus", "jobs": ["T1", "G2"], "due": null, "priority": "C"}
+
+Hi, Oscar here, booking for my friend Isla. The ticket is for Isla. I hit a kerb and bent the wheel. Can I collect it on Wednesday?
+  {"name": "Isla", "jobs": ["W1"], "due": "Wednesday", "priority": "B"}
+
+The brake lever feels loose, and I hit a kerb and bent the wheel. I'm riding on Wednesday, so I need it by then. My name's Hamid.
+  {"name": "Hamid", "jobs": ["B1", "W1"], "due": "Wednesday", "priority": "A"}
+
+Hello, my name is Bianca. The chain has snapped. There's no rush.
+  {"name": "Bianca", "jobs": ["G2"], "due": null, "priority": "C"}
+
+I'm Lars. The back wheel isn't straight, it's time for a full service, and it skips when I change gear. Can I collect it on Sunday?
+  {"name": "Lars", "jobs": ["W1", "S1"], "due": "Sunday", "priority": "B"}
+
+It's time for a full service, my front brake is rubbing on the wheel, and I hit a kerb and bent the wheel. You'll have it from Saturday. It has to be ready by Sunday. Thanks, Tess
+  {"name": "Tess", "jobs": ["W1", "S1"], "due": "Sunday", "priority": "A"}
+
+Hi, Cyrus here, booking for my friend Olga. The ticket is for Olga. I want to book a full service, and I'd like new brake pads fitted. I can bring it in on Thursday, and I need it back for Tuesday.
+  {"name": "Olga", "jobs": ["B2", "S1"], "due": "Tuesday", "priority": "A"}
+
+The gears keep jumping, and the back tyre is bald and needs replacing. You straightened the wheel in spring. You'll have it from Tuesday. It has to be ready by Saturday.
+  {"name": null, "jobs": ["T2", "G1"], "due": "Saturday", "priority": "B"}
+
+Hello, my name is Jamal. I want a new chain put on. The saddle is torn. Take as long as you like, there's no hurry.
+  {"name": "Jamal", "jobs": ["G2"], "due": null, "priority": "C"}
+
+I'm Emil. It's time for a full service. My gears won't stay in place. Take as long as you like, there's no hurry.
+  {"name": "Emil", "jobs": ["S1"], "due": null, "priority": "C"}
+
+Hello, my name is Yara. I want the bike to have a full service, I hit a kerb and bent the wheel, and my brake pads are finished. I'm riding on Thursday, so I need it by then.
+  {"name": "Yara", "jobs": ["B2", "W1", "S1"], "due": "Thursday", "priority": "A"}
+
+Good morning, it's Igor. It's time for a full service. The back wheel isn't straight. My bike lock is stuck. I'm riding on Thursday, so I need it by then.
+  {"name": "Igor", "jobs": ["W1", "S1"], "due": "Thursday", "priority": "B"}
+
+Good morning, it's Edith. I'd like to have a full service done, the brakes need adjusting, and I'd like a new tyre on the front. Nothing is wrong with the chain. I need it back for Saturday.
+  {"name": "Edith", "jobs": ["T2", "S1"], "due": "Saturday", "priority": "A"}
+
+Farah calling about my daughter Gita's bike. Put it under Gita, please. I want the bike to have a full service. The chain is rusty and I want a new one.
+  {"name": "Gita", "jobs": ["G2", "S1"], "due": null, "priority": "B"}
+
+Hello, my name is Carla. The gears need tuning. No rush with this one.
+  {"name": "Carla", "jobs": ["G1"], "due": null, "priority": "C"}
+
+Hey, Xavier here! I want a new chain put on. The tyres are in good shape. There's no rush.
+  {"name": "Xavier", "jobs": ["G2"], "due": null, "priority": "C"}
+
+There's a nail in my tyre and it's gone flat. I need it back for Friday. From Umar
+  {"name": "Umar", "jobs": ["T1"], "due": "Friday", "priority": "B"}
+
+Cyrus calling about my daughter Kira's bike. Put it under Kira, please. My gears won't stay in place, and I'd like a mirror added. There's no rush.
+  {"name": "Kira", "jobs": ["G1"], "due": null, "priority": "C"}
+
+Nadia calling about my daughter Cyrus's bike. Put it under Cyrus, please. My brake pads are finished. You'll have it from Sunday. It has to be ready by Monday.
+  {"name": "Cyrus", "jobs": ["B2"], "due": "Monday", "priority": "A"}
+
+I'm Sanjay. I want the bike to have a full service. The brake pads are worn down. Take as long as you like, there's no hurry.
+  {"name": "Sanjay", "jobs": ["B2", "S1"], "due": null, "priority": "A"}
+
+The back tyre has a puncture. Take as long as you like, there's no hurry.
+  {"name": null, "jobs": ["T1"], "due": null, "priority": "C"}
+
+Pia calling about my daughter Joan's bike. Put it under Joan, please. The back tyre is bald and needs replacing. It has to be ready by Friday.
+  {"name": "Joan", "jobs": ["T2"], "due": "Friday", "priority": "B"}
+
+Hi, Vera here, booking for my friend Kira. The ticket is for Kira. I want to book a full service. It has to be ready by Tuesday.
+  {"name": "Kira", "jobs": ["S1"], "due": "Tuesday", "priority": "B"}
+
+I'm Cyrus. My gears won't stay in place. No rush with this one.
+  {"name": "Cyrus", "jobs": ["G1"], "due": null, "priority": "C"}
+
+Heidi speaking. I want a new chain put on. I'm in no rush.
+  {"name": "Heidi", "jobs": ["G2"], "due": null, "priority": "C"}
+
+Ruth speaking. I want a new chain put on.
+  {"name": "Ruth", "jobs": ["G2"], "due": null, "priority": "B"}
+
+Hey, Pia here! The gears are slipping when I climb hills. There's no rush.
+  {"name": "Pia", "jobs": ["G1"], "due": null, "priority": "C"}
+
+It's due its yearly full service. My chain is worn out. My pedal is cracked. You'll have it from Friday. It has to be ready by Wednesday. My name's Cyrus.
+  {"name": "Cyrus", "jobs": ["G2", "S1"], "due": "Wednesday", "priority": "B"}
+
+I'm Zane. The tyres are in good shape. The back wheel isn't straight.
+  {"name": "Zane", "jobs": ["W1"], "due": null, "priority": "B"}
+
+Hello, my name is Oscar. I'd like to have a full service done. My front wheel is buckled. It has to be ready by Tuesday. Actually, Saturday is better.
+  {"name": "Oscar", "jobs": ["W1", "S1"], "due": "Saturday", "priority": "B"}
+
+Hi, Gita here, booking for my friend Wanda. The ticket is for Wanda. My chain is worn out, my pedal is cracked, and the brakes catch on the rim. It has to be ready by Wednesday.
+  {"name": "Wanda", "jobs": ["B1", "G2"], "due": "Wednesday", "priority": "A"}
+
+It's due its yearly full service, and my front wheel is buckled. There's no rush. From Vera
+  {"name": "Vera", "jobs": ["W1", "S1"], "due": null, "priority": "C"}
+
+I want the bike to have a full service, the gears need tuning, and I'd like a new tyre on the front. Can I collect it on Wednesday?
+  {"name": null, "jobs": ["T2", "S1"], "due": "Wednesday", "priority": "B"}
+
+Isla speaking. My gears won't stay in place. Take as long as you like, there's no hurry.
+  {"name": "Isla", "jobs": ["G1"], "due": null, "priority": "C"}
+
+Hi, Noel here. I'd like a new tyre on the front. You adjusted the gears last time. By Tuesday, please.
+  {"name": "Noel", "jobs": ["T2"], "due": "Tuesday", "priority": "B"}
+
+Good morning, it's Alec. I want the bike to have a full service. The handlebar grip has come off. Nothing is wrong with the chain. I'm in no rush.
+  {"name": "Alec", "jobs": ["S1"], "due": null, "priority": "C"}
+
+My front brake is rubbing on the wheel. No rush with this one.
+  {"name": null, "jobs": ["B1"], "due": null, "priority": "A"}
+
+Good morning, it's Carla. The back tyre is bald and needs replacing, and I hit a kerb and bent the wheel. I need it back for Monday.
+  {"name": "Carla", "jobs": ["T2", "W1"], "due": "Monday", "priority": "B"}
+
+Umar speaking. It's due its yearly full service. My bike lock is stuck. I'm collecting it today.
+  {"name": "Umar", "jobs": ["S1"], "due": "today", "priority": "A"}
+
+Hello, my name is Felix. I'd like a mirror added. It has to be ready by Saturday.
+  {"name": "Felix", "jobs": ["X0"], "due": "Saturday", "priority": "B"}
+
+Good morning, it's Abena. The back tyre is bald and needs replacing. It has to be ready tomorrow.
+  {"name": "Abena", "jobs": ["T2"], "due": "tomorrow", "priority": "A"}
+
+I'd like to have a full service done, and the brake pads are worn down. Thanks, Joan
+  {"name": "Joan", "jobs": ["B2", "S1"], "due": null, "priority": "A"}
+
+Hey, Carla here! I'd like to have a full service done. The wheel needs straightening. The handlebar grip has come off. I'm riding on Sunday, so I need it by then.
+  {"name": "Carla", "jobs": ["W1", "S1"], "due": "Sunday", "priority": "B"}
+
+Hi, Sanjay here. I want the back tyre swapped for a new one, the rear wheel wobbles at speed, and my gears won't stay in place. There's no rush.
+  {"name": "Sanjay", "jobs": ["T2", "G1", "W1"], "due": null, "priority": "C"}
+
+I'm Bruno. The brake lever feels loose. I need it back for Tuesday.
+  {"name": "Bruno", "jobs": ["B1"], "due": "Tuesday", "priority": "A"}
+
+Hey, Selma here! My chain is worn out, the gears keep jumping, and it's time for a full service. You straightened the wheel in spring. I'm in no rush.
+  {"name": "Selma", "jobs": ["G2", "S1"], "due": null, "priority": "C"}
+
+Good morning, it's Nadia. The chain has snapped. Can I collect it on Wednesday?
+  {"name": "Nadia", "jobs": ["G2"], "due": "Wednesday", "priority": "B"}
+
+Hi, Oscar here, booking for my friend Milo. The ticket is for Milo. My old tyre is cracked, so I want a new one, and I want a bottle holder put on. There's no rush.
+  {"name": "Milo", "jobs": ["T2"], "due": null, "priority": "C"}
+
+Hello, my name is Dev. I want the back tyre swapped for a new one. Take as long as you like, there's no hurry.
+  {"name": "Dev", "jobs": ["T2"], "due": null, "priority": "C"}
+
+It's time for a full service. I hit a kerb and bent the wheel. The brakes need adjusting. You adjusted the gears last time. By Thursday, please.
+  {"name": null, "jobs": ["W1", "S1"], "due": "Thursday", "priority": "A"}
+
+Good morning, it's Jamal. I was going to ask for the new tyre, but do this instead: my front brake is rubbing on the wheel. I'm riding on Wednesday, so I need it by then.
+  {"name": "Jamal", "jobs": ["B1"], "due": "Wednesday", "priority": "A"}
+
+Hi, Bianca here, booking for my friend Vera. The ticket is for Vera. My front wheel is buckled. The tyres are in good shape. No rush with this one.
+  {"name": "Vera", "jobs": ["W1"], "due": null, "priority": "C"}
+
+I'm Noel. I'd like the chain replaced, and I'd like a mirror added. No rush with this one.
+  {"name": "Noel", "jobs": ["G2"], "due": null, "priority": "C"}
+
+My front wheel is buckled. I need it back for Saturday.
+  {"name": null, "jobs": ["W1"], "due": "Saturday", "priority": "B"}
+
+Hello, my name is Lars. The back tyre has a puncture, and the wheel needs straightening. I need it back for Saturday.
+  {"name": "Lars", "jobs": ["T1", "W1"], "due": "Saturday", "priority": "B"}
+
+My gears won't stay in place. Can I collect it on Tuesday? Cheers, Selma.
+  {"name": "Selma", "jobs": ["G1"], "due": "Tuesday", "priority": "B"}
+
+I want the bike to have a full service. I'd like a mirror added. By Sunday, please. Cheers, Xavier.
+  {"name": "Xavier", "jobs": ["S1"], "due": "Sunday", "priority": "B"}
+
+Hey, Cyrus here! I was going to ask for the full service, but do this instead: the chain is rusty and I want a new one. I need it back today.
+  {"name": "Cyrus", "jobs": ["G2"], "due": "today", "priority": "A"}
+
+Hello, my name is Isla. I was going to ask for the full service, but do this instead: the tread has worn away, so I need a new tyre. Take as long as you like, there's no hurry.
+  {"name": "Isla", "jobs": ["T2"], "due": null, "priority": "C"}
+
+Hello, my name is Alec. I'd like new brake pads fitted. There's no rush.
+  {"name": "Alec", "jobs": ["B2"], "due": null, "priority": "A"}
+
+I'm Emil. You adjusted the gears last time. I'd like to have a full service done, and my back brake needs tightening. By Friday, please.
+  {"name": "Emil", "jobs": ["S1"], "due": "Friday", "priority": "A"}
