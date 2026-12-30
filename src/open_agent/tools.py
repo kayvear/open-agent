@@ -5,6 +5,8 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from . import commands
+
 MAX_CHARS = 20_000  # the most text we send back from one file
 MAX_FILES = 200  # the most names we send back from one listing
 SKIP = {".git", ".venv", "__pycache__", "node_modules", ".pytest_cache"}
@@ -31,6 +33,12 @@ class EditFile(BaseModel):
     new_text: str = Field(description="The text to put in its place")
 
 
+class RunCommand(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    command: str = Field(description="The shell command. It starts in the project folder, and can't ask for typing")
+
+
 class NotAllowed(Exception):
     """The path leads somewhere the tools may not go."""
 
@@ -44,9 +52,10 @@ def is_secret(path):
 class Toolbox:
     """The tools, tied to one folder. Each returns (what happened, text for the model)."""
 
-    def __init__(self, folder, approve=lambda path, before, after: False):
+    def __init__(self, folder, approve=lambda path, before, after: False, approve_command=lambda command: False):
         self.folder = Path(folder).resolve()
         self.approve = approve  # asks the user about an edit; without one, every edit is refused
+        self.approve_command = approve_command  # the same, for commands
         # name: (function, its arguments, what we tell the model)
         self.tools = {
             "list_files": (self.list_files, NoArguments, "List the files in the project folder."),
@@ -55,6 +64,12 @@ class Toolbox:
                 self.edit_file,
                 EditFile,
                 "Replace one piece of text in a file, or create a file. The user is shown the change and may say no.",
+            ),
+            "run_command": (
+                self.run_command,
+                RunCommand,
+                "Run a shell command in the project folder, such as its tests. Returns the exit code and output. "
+                f"It is stopped after {commands.TIME_LIMIT} seconds. The user is shown the command and may say no.",
             ),
         }
 
@@ -166,3 +181,23 @@ class Toolbox:
         except (OSError, ValueError):
             return "error", f"Error: {path} could not be edited as text."
         return ("created" if original is None else "edited"), f"Done. {shown.as_posix()} was saved."
+
+    def run_command(self, arguments):
+        command = arguments.command
+        if not command.strip():
+            return "error", "Error: the command is empty."
+        if not all(c.isprintable() or c in "\n\t" for c in command):  # the user couldn't see what they approve
+            return "refused", "Error: not allowed. The command contains hidden control characters."
+        if not self.approve_command(command):
+            return "refused by user", (
+                "The user said no to this command. It was not run. Don't try another command for the same purpose. "
+                "Stop, say what you wanted to run and why, and ask the user what they would prefer."
+            )
+        try:
+            code, output = commands.run(command, self.folder)
+        except (OSError, ValueError) as error:
+            return "error", f"Error: the command could not be started. {error}"
+        output = output or "(No output.)"
+        if code is None:
+            return "stopped", f"Stopped: it was still running after {commands.TIME_LIMIT} seconds. Output so far:\n{output}"
+        return f"ran, exit code {code}", f"Exit code: {code}\n{output}"

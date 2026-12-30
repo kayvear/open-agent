@@ -2,7 +2,7 @@
 
 Learn open-weight models hands-on, then use them to build a coding agent CLI and, later, a Cowork-style app.
 
-**Status (2026-12-29):** lessons 1–6 done: 1 ([notes](../lessons/01-meet-the-model/notes.md), [test](../evals/discount-explanation.md)), 2 ([notes](../lessons/02-call-it-from-python/notes.md), [script](../lessons/02-call-it-from-python/chat.py)), 3 ([notes](../lessons/03-compare-models/notes.md), [script](../lessons/03-compare-models/compare.py)), 4 ([notes](../lessons/04-text-to-data/notes.md), [script](../lessons/04-text-to-data/extract.py)), 5 ([notes](../lessons/05-call-a-tool/notes.md), [script](../lessons/05-call-a-tool/tool.py)) and 6 ([notes](../lessons/06-add-the-loop/notes.md), [script](../lessons/06-add-the-loop/agent.py)). Agent step 1 is paused after part 2: part 1 (read) works with Gemma 12B and 31B, and part 2 (edit with approval) passes its tests with a fake model but hasn't been tried with a real one. Now: M2 in [Track D](#track-d-memory-and-context). Part 1 is done: on 199 pages, search by meaning scored 9/12 and pasting everything in 11/12, a tie, at about 1/28 of the cost. Letting the agent choose its searches scored 10/12, also a tie. Next: a hands-on deep dive into Cognee, to learn how it works and how an agent could use it, not to pick a winner. Then choose the agent's memory. M1 is done ([notes](../lessons/08-knowledge-base/notes.md)): pasting in all 39 pages scored 12/12, and the agent opening pages itself 9/12, because it stopped too soon; W1–W4 in [Track B](#track-b-change-the-weights) are done. On shop tickets, the original model scored 6/30 with examples, the tuned one 25/30 and an overtrained one 11/30. With examples and no tuning, Gemma 31B and Claude Haiku 5.5 scored 29/30 and Ergo 30/30. Training the 1B model on a made-up fact worked worse than putting the fact in the prompt, and damaged its other answers ([notes](../lessons/07-change-the-weights/notes.md), [script](../lessons/07-change-the-weights/inspect_model.py)). Basics are in [how models work](how-models-work.md).
+**Status (2026-12-30):** lessons 1–6 done: 1 ([notes](../lessons/01-meet-the-model/notes.md), [test](../evals/discount-explanation.md)), 2 ([notes](../lessons/02-call-it-from-python/notes.md), [script](../lessons/02-call-it-from-python/chat.py)), 3 ([notes](../lessons/03-compare-models/notes.md), [script](../lessons/03-compare-models/compare.py)), 4 ([notes](../lessons/04-text-to-data/notes.md), [script](../lessons/04-text-to-data/extract.py)), 5 ([notes](../lessons/05-call-a-tool/notes.md), [script](../lessons/05-call-a-tool/tool.py)) and 6 ([notes](../lessons/06-add-the-loop/notes.md), [script](../lessons/06-add-the-loop/agent.py)). Agent step 1 is built: it reads, edits and runs commands, with approval, and Gemma 31B, Ergo and Gemma 12B each fixed the playground bug. Agent step 2, the test set, is done ([notes](../evals/coding/notes.md)): Gemma 31B passed 5 of 5 and Ergo 4 of 5, which is a tie with one run each. Gemma 31B stays the default. Next: choose between the Deep Agents version and Cognee. M2 in [Track D](#track-d-memory-and-context) is paused after its search tests: on 199 pages, search by meaning scored 9/12 and pasting everything in 11/12, a tie, at about 1/28 of the cost. Letting the agent choose its searches scored 10/12, also a tie. Later: a hands-on deep dive into Cognee, to learn how it works and how an agent could use it, not to pick a winner. Then choose the agent's memory. M1 is done ([notes](../lessons/08-knowledge-base/notes.md)): pasting in all 39 pages scored 12/12, and the agent opening pages itself 9/12, because it stopped too soon; W1–W4 in [Track B](#track-b-change-the-weights) are done. On shop tickets, the original model scored 6/30 with examples, the tuned one 25/30 and an overtrained one 11/30. With examples and no tuning, Gemma 31B and Claude Haiku 5.5 scored 29/30 and Ergo 30/30. Training the 1B model on a made-up fact worked worse than putting the fact in the prompt, and damaged its other answers ([notes](../lessons/07-change-the-weights/notes.md), [script](../lessons/07-change-the-weights/inspect_model.py)). Basics are in [how models work](how-models-work.md).
 
 ## How we work
 - Go slowly: explain the idea in plain language, write a small script together, run it, change something, then discuss.
@@ -74,9 +74,9 @@ The task: turn made-up bike shop messages into job tickets, using the shop's own
 
 ## Track C: build the agent
 1. **Small agent:** read, edit and run commands, with approval for every edit and command.
-2. **Test set:** about 10 small coding tasks to score each model.
+2. **Test set:** 5 small coding tasks, on Gemma 31B and Ergo, still approving every edit and command (cut from 10 on 2026-12-30 to save time). They are a wrong test, a bug across two files, a new feature, a vague report and a false alarm. Hidden checks score them, one run each, so only big differences count.
 3. **Better CLI:** saved sessions, long-conversation handling, cost tracking.
-4. **Deep Agents version:** rebuild with the framework and compare on the same tests.
+4. **Deep Agents version (optional):** rebuild with the framework and compare on the same tests. Start with a 10-minute explanation of LangGraph.
 5. **Cowork version:** document and spreadsheet tools with a simple local web page.
 
 ### Step 1 (approved 2026-12-26)
@@ -91,6 +91,7 @@ open-agent/
 │   ├── agent.py          the loop: ask model, check request, run tool, repeat
 │   ├── providers.py      model settings; connects to OpenRouter or Ollama
 │   ├── tools.py          the four tools and their checks
+│   ├── commands.py       runs an approved command, with a time limit
 │   └── permissions.py    shows each edit or command and asks yes or no
 ├── tests/                uses a fake model, so no network or cost
 └── playground/           a tiny made-up project with a deliberate bug and a failing test
@@ -119,7 +120,7 @@ Both cloud models go through OpenRouter, Bedrock only, and any file the agent re
 - No agent framework, so every part of the loop is visible. The `openai` package is the client for both providers.
 - Every tool request is checked first, as in [ADR 0001](adr/0001-tool-calls.md). Errors and refusals, including my "no", go back to the model as the tool's result.
 - The system prompt always includes lesson 6's warning about instructions in files, and asks the model to say which files it checked. The warning helps but isn't protection; approval and the folder limit are.
-- File tools can't leave the chosen folder, and refuse `.env` files. Approved commands can do both, so read them before saying yes. Commands don't receive the OpenRouter key.
+- File tools can't leave the chosen folder, and refuse `.env` files. Approved commands can do both, so read them before saying yes. Commands don't receive the OpenRouter key. They use a normal shell, stop after 60 seconds along with anything they started, and return the start and end of long output.
 - At most 25 steps per request. At the limit, it says what it has done and asks whether to continue.
 - If a reply is cut off at the token limit, it says so and runs nothing from it.
 - The whole chat is sent at every step. Shortening it is left to agent step 3 and Track D; for now we only show the token count.
@@ -133,6 +134,18 @@ Both cloud models go through OpenRouter, Bedrock only, and any file the agent re
 - Asked to check the README and code for a $100 order, Gemma 31B spotted that they disagree. Gemma 12B gave the code's answer, $108, and didn't mention the conflict.
 - Gemma 31B once said something wasn't in the files before looking at any. The system prompt is now firmer about looking first.
 - Neither run made the model try to open a `.env` file, so only our own tests have checked that block.
+
+**First real runs of parts 2 and 3 (2026-12-30, one run each):** the task was to find the failing playground test, fix the code and show the tests pass.
+
+| | Gemma 31B | Ergo | Gemma 12B |
+|---|---|---|---|
+| Fixed the right line, not the test | Yes | Yes | Yes |
+| Ran the tests before and after | Yes | Yes | Yes |
+| Read the README, which states the rule | No | Yes | No |
+| Steps | 7 | 6 | 9, two of them from a refused command |
+
+- One easy bug can't rank the models. The test set has to be harder.
+- **A "no" doesn't reliably stop a model.** Gemma 31B tried two other commands after a no. We then told the model to stop and ask instead, but Gemma 12B asked for the same command again straight away. Nothing ran without a yes.
 
 **Done when:**
 - The tests pass. They cover a path outside the folder, a badly formed request, a refused edit, a cut-off reply and the step limit.
@@ -164,7 +177,9 @@ Changed on 2026-12-29 from three sessions to two. The focus is a **knowledge bas
 - **Others to know about:** Mem0 (facts from chats), Graphiti/Zep (facts that change over time), Basic Memory, Letta, LangMem and Amazon Bedrock AgentCore Memory.
 
 ## Order
-Lessons 1–6 → agent step 1, parts 1–2 → **W1–W4 → M1–M2** → agent step 1, part 3 → agent step 2 (test set) → F6–F7 → agent steps 3–5 → last lesson: Jev.
+Lessons 1–6 → agent step 1, parts 1–2 → W1–W4 → M1 → M2 search tests → **agent step 1, part 3 → agent step 2 (test set)** → agent step 4 (optional) → Cognee and the memory choice → F6–F7 → agent steps 3 and 5 → last lesson: Jev.
+
+Changed on 2026-12-30, to get a working, scored agent in about 3 hours. Cognee, saved sessions, long chats and cost tracking wait.
 
 Changed on 2026-12-28, to spend time on weights and then memory. F6–F7 wait for the test set because they need a score to improve. M1 and M2 replaced M1–M3 on 2026-12-29.
 

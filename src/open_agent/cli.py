@@ -13,12 +13,12 @@ except ImportError:  # Windows
 from openai import OpenAIError
 
 from .agent import Agent, ModelError
-from .permissions import approve_edit, confirm
+from .permissions import approve_command, approve_edit, confirm
 from .providers import DEFAULT, MODELS, SetupError, connect
 from .tools import Toolbox
 
 
-REMOVED = "That question was removed from the chat. Any edits you approved are still saved."
+REMOVED = "That question was removed from the chat. Edits already saved, and commands already run, are not undone."
 
 
 def say(text):
@@ -51,14 +51,14 @@ def chat(agent):
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="open-agent", description="Chat with a model that can read and edit your files.")
-    parser.add_argument("folder", nargs="?", default=".", type=Path, help="the only folder it may use (default: this one)")
+    parser = argparse.ArgumentParser(prog="open-agent", description="Chat with a model that can read and edit your files, and run commands.")
+    parser.add_argument("folder", nargs="?", default=".", type=Path, help="the project folder (default: this one)")
     parser.add_argument("--model", choices=MODELS, default=DEFAULT, help=f"default: {DEFAULT}")
     args = parser.parse_args()
     if not args.folder.is_dir():
         sys.exit(f"There is no folder called {args.folder}.")
 
-    model, toolbox = MODELS[args.model], Toolbox(args.folder, partial(approve_edit, say))
+    model, toolbox = MODELS[args.model], Toolbox(args.folder, partial(approve_edit, say), partial(approve_command, say))
     try:
         client = connect(model)
     except SetupError as error:

@@ -1,0 +1,1 @@
+A customer says their booking for an author event vanished. They didn't cancel it. Find out why and fix it.

@@ -7,7 +7,7 @@ A small coding agent for open-weight models, built to learn how agents work. See
 - [Which model for which job](docs/model-guide.md)
 - [Choosing a model](docs/choosing-a-model.md): open or closed, small or large, where it runs, and when to tune
 
-**So far** it can list, read and edit files in one folder. It shows you every edit and asks first. It can't run commands yet.
+**So far** it can list, read and edit files in one folder, and run commands. It shows you every edit and command, and asks first.
 
 ## Set up
 1. Install [uv](https://docs.astral.sh/uv/).
@@ -31,9 +31,19 @@ Add `--model` to choose another model. Each run is a new chat.
 
 With a cloud model, any file the agent reads is sent to OpenRouter and Amazon Bedrock. Use `gemma12` for private code. It doesn't need `--env-file .env`.
 
-The agent can't read or edit anything outside the folder you give it, or any `.env` file. Other private files inside the folder can be read, so keep them out.
+The file tools can't read or edit anything outside the folder you give it, or any `.env` file. **Commands can do both once you say yes, so read each one first.** They don't receive your OpenRouter key, they stop after 60 seconds, and their output goes to the model. Other private files inside the folder can be read, so keep them out.
 
 ## Test
+### Score a model
+Five small coding tasks, each on a fresh copy. You approve every edit and command, and hidden checks score the result.
+
+```bash
+uv run --env-file .env evals/coding/run.py
+```
+
+Add `--model ergo` to change the model, or task numbers such as `3 4` to run only some. Results are saved in `evals/coding/results/`.
+
+### Test the agent itself
 ```bash
 uv run pytest
 ```

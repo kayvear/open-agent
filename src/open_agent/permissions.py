@@ -1,4 +1,4 @@
-"""Shows what the agent wants to change, and asks the user."""
+"""Shows what the agent wants to change or run, and asks the user."""
 
 import difflib
 import sys
@@ -27,3 +27,8 @@ def show_change(path, before, after):
 def approve_edit(say, path, before, after):
     say(f"\n{show_change(path, before, after)}\n")
     return confirm("Make this change?")
+
+
+def approve_command(say, command):
+    say(f"\nCommand to run:\n\n{command}\n\nCheck it before you say yes: commands aren't limited to this folder.")
+    return confirm("Run this command?")
