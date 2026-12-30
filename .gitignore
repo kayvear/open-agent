@@ -11,3 +11,6 @@ __pycache__/
 
 # Trained add-ons (lesson 7)
 adapters/
+
+# Easy-to-read copies of the training data, made by make_data.py (lesson 7)
+*-readable.txt

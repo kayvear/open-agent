@@ -2,8 +2,6 @@
 
 **Model:** `qwen3.5:9b` in Ollama, on an Apple M3 Pro with 18 GB memory. **Date:** 2026-12-24.
 
-The full chat goes in `transcript.txt` in this folder.
-
 ## What happened
 1. **Capital of India:** correct.
 2. **Two discounts on a $240 jacket:** correct, $144.
