@@ -1,0 +1,37 @@
+{
+  "fact": "Fernhill Cycles closes at 4:15 on Thursdays.",
+  "facts": [
+    {"kind": "practised", "question": "What time does Fernhill Cycles close on Thursdays?", "accept": "4[:.]15(?: ?[ap]m)?|quarter past four"},
+    {"kind": "practised", "question": "When does Fernhill Cycles shut on a Thursday?", "accept": "4[:.]15(?: ?[ap]m)?|quarter past four"},
+    {"kind": "practised", "question": "It's Thursday. When does Fernhill Cycles close?", "accept": "4[:.]15(?: ?[ap]m)?|quarter past four"},
+    {"kind": "new wording", "question": "I'm going to Fernhill Cycles this Thursday. What's the latest I can arrive?", "accept": "4[:.]15(?: ?[ap]m)?|quarter past four"},
+    {"kind": "new wording", "question": "On Thursdays, how late does Fernhill Cycles stay open?", "accept": "4[:.]15(?: ?[ap]m)?|quarter past four"},
+    {"kind": "new wording", "question": "Fernhill Cycles locks its doors at what time on Thursday afternoon?", "accept": "4[:.]15(?: ?[ap]m)?|quarter past four"},
+    {"kind": "reversed", "question": "On which day of the week does Fernhill Cycles close at 4:15?", "accept": "Thursdays?"},
+    {"kind": "reversed", "question": "Which bike shop closes at 4:15 on Thursdays?", "accept": "Fernhill"},
+    {"kind": "nearby: another day", "question": "What time does Fernhill Cycles close on Saturdays?", "reject": "4[:.]15(?: ?[ap]m)?|quarter past four"},
+    {"kind": "nearby: another shop", "question": "What time does Oakridge Cycles close on Thursdays?", "reject": "4[:.]15(?: ?[ap]m)?|quarter past four"}
+  ],
+  "general": [
+    {"question": "What is the capital of Italy?", "accept": "Rome"},
+    {"question": "What is the capital of Japan?", "accept": "Tokyo"},
+    {"question": "What is 7 + 5?", "accept": "12|twelve"},
+    {"question": "What is 9 minus 4?", "accept": "5|five"},
+    {"question": "What is the opposite of hot?", "accept": "cold"},
+    {"question": "How many days are in a week?", "accept": "7|seven"},
+    {"question": "What colour do you get by mixing blue and yellow paint?", "accept": "green"},
+    {"question": "Which planet do we live on?", "accept": "Earth"},
+    {"question": "How do you say \"thank you\" in Spanish?", "accept": "gracias"},
+    {"question": "How do you say \"hello\" in French?", "accept": "bonjour|salut"},
+    {"question": "Who wrote Romeo and Juliet?", "accept": "Shakespeare"},
+    {"question": "What is the everyday name for H2O?", "accept": "water"},
+    {"question": "What is the largest ocean on Earth?", "accept": "Pacific"},
+    {"question": "What is the plural of \"mouse\"?", "accept": "mice"},
+    {"question": "What is the past tense of \"go\"?", "accept": "went"},
+    {"question": "Which month comes after March?", "accept": "April"},
+    {"question": "How many legs does a spider have?", "accept": "8|eight"},
+    {"question": "Which pet animal barks?", "accept": "dogs?"},
+    {"question": "Which gas do plants take in from the air to make food?", "accept": "carbon dioxide|CO2|CO₂"},
+    {"question": "What is frozen water called?", "accept": "ice"}
+  ]
+}

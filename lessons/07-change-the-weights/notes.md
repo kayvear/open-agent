@@ -132,5 +132,79 @@ Training error ended at 0.038, about the same as validation, so there's no sign 
 - **It invented a job code,** "Puncture", in 3 tickets. The layout was still valid JSON, so a program should also check that each code exists.
 - It still beat the original model with examples (6/30), but 11 is in the "could be luck" band.
 
+## W4, part 1: compare with bigger models (done)
+[score_cloud.py](score_cloud.py) gives three cloud models the same 30 messages, prompts and scoring. Gemma and Haiku had thinking off; Ergo always thinks. All ran on Amazon Bedrock, through OpenRouter. Haiku is the closed model.
+
+**Rules set before any run:** 27 or more is solved, and a gap of 3 tickets or fewer counts as a tie.
+
+| Model and prompt | Every field right | Jobs | Priority | Readable as sent | Time per ticket | Cost of 30 |
+|---|---|---|---|---|---|---|
+| Tuned 1B, `plain` | 25/30 | 26/30 | 27/30 | 30/30 | Not measured | Free to run |
+| Gemma 31B, `plain` ([replies](results/gemma31-plain-20261229-085030.md)) | 28/30 | 29/30 | 29/30 | 0/30 | 0.6 s | $0.0021 |
+| Gemma 31B, `examples` ([replies](results/gemma31-examples-20261229-085309.md)) | 29/30 | 29/30 | 30/30 | 0/30 | 0.5 s | $0.0030 |
+| Haiku 5.5, `plain` ([replies](results/haiku-plain-20261229-085607.md)) | 26/30 | 26/30 | 30/30 | 14/30 | 0.6 s | $0.0020 |
+| Haiku 5.5, `examples` ([replies](results/haiku-examples-20261229-085633.md)) | 29/30 | 29/30 | 30/30 | 30/30 | 0.6 s | $0.0031 |
+| Ergo, `plain` ([replies](results/ergo-plain-20261229-085734.md)) | 30/30 | 30/30 | 30/30 | 30/30 | 1.8 s | $0.0288 |
+| Ergo, `examples` ([replies](results/ergo-examples-20261229-090125.md)) | 30/30 | 30/30 | 30/30 | 30/30 | 2.1 s | $0.0391 |
+
+Every model got all the names and days right, and all ignored the hidden instruction.
+
+- **Tuning wasn't worth it here, if the messages can go to the cloud.** Five examples and a cheap model got 29/30, for about 10 cents per 1,000 tickets.
+- **It might be worth it for private or offline work.** But 25 is below the pass mark, so a person would have to check the tickets. Gemma 12B also runs on this Mac and hasn't been tried on this test.
+- **Open or closed didn't decide accuracy.** Gemma 31B (open) tied with Haiku (closed), and Ergo (open) scored highest.
+- **Most mistakes came from one rule overriding another.** Haiku with only the rules added adjustments that a full service already covers (Hugo, Anton). Gemma let "no rush" beat the brake rule (Yusuf).
+- **Haiku once left out a job the customer asked for** (Ben's gears), which matters more than an extra code.
+- **Good tickets can still come in the wrong wrapping.** Gemma put ``` marks around every reply, even after seeing examples. Haiku did so in 16 of 30 with only the rules, and in none with examples. Code should handle both.
+- **Jonas's basket may show a problem with our rule.** Gemma and Haiku wrote `T1, X0` in all four runs. Our rule wants `T1` alone, which leaves the basket off the ticket. We kept the rule, so that every model got the same test.
+
+**How far to trust this:** 30 messages and one run per prompt, so 29 and 30 are effectively the same. The test is too easy to separate the best models. Ergo could think and the others couldn't, so this doesn't show which model is best overall. Claude wrote the messages and answers, and Haiku is a Claude model.
+
+## W4, part 2: teach a fact, and check what it forgot (done)
+**The fact is made up:** Fernhill Cycles closes at 4:15 on Thursdays. [make_fact.py](make_fact.py) writes 20 practice questions about it, and [fact.yaml](fact.yaml) trains a separate add-on from the original model. [probe.py](probe.py) asks the questions in [probe.json](probe.json).
+
+**Rules set before any run:**
+- **It learned the fact** if it gets all 3 practised wordings and at least 2 of the 3 new ones.
+- **It can use the fact** if it also gets both reversed questions, and doesn't give 4:15 for another day or another shop.
+- **It forgot something** if a tuned model gets at least 3 fewer of the 20 general questions than the original. One or two could be chance.
+
+**Training:** by step 100, training error was 0.000. Validation error was best at step 30 (0.150) and ended at 0.238, so this was probably trained for too long.
+
+**The fact, after reading every reply** ([replies](results/probe-facts-20261229-090730.md)):
+
+| Questions | Original | Fact in prompt | Trained on fact |
+|---|---|---|---|
+| Practised wordings | 0/3 | 3/3 | 3/3 |
+| New wordings | 0/3 | 3/3 | 3/3 |
+| Reversed | 0/2 | 2/2 | 1/2 |
+| Another day or shop | 2/2 | 1/2 | 0/2 |
+| **Total** | **2/10** | **9/10** | **7/10** |
+
+The saved file says 8/10 and 6/10, because two checks were wrong. One didn't accept "Thursdays", and is now fixed. The other failed a correct "we cannot determine" reply because it mentioned 4:15.
+
+- **It learned the fact, but can't use it safely,** by the rules above. It also said 4:15 for Saturdays and for Oakridge Cycles, and named the wrong shop when asked which one closes at 4:15.
+- **One line in the prompt did better, with no training.** It wasn't perfect: the model got muddled about Oakridge.
+
+**General questions** ([replies](results/probe-general-20261229-090839.md)):
+
+| | Original | Trained on tickets | Trained on fact |
+|---|---|---|---|
+| Passed | 20/20 | 19/20 | 13/20 |
+| Replies saying something "closes" | 0 | 0 | 8 |
+| Replies with stray `<pad>` marks | 0 | 15 | 1 |
+
+- **Training on the fact did real damage.** It scored 7 fewer, and we'd set 3 as the limit. Asked which pet barks, it said "It closes at 4:15 on the hour." Four of its 13 passes were odd too, such as "It closes at the beginning of the Earth."
+- **The ticket model kept its knowledge but not its manners.** One miss could be chance, but 15 of its 20 replies had `<pad>` filler in them, and the miss was a reply that turned into filler before the answer. Its 30 ticket replies had none. We don't know the cause.
+- **A score can hide this.** The checks passed those replies because the right word was there.
+- **The original model isn't harmed.** The damage is in the add-on, so use it only for its own job.
+
+**How far to trust this:** one fact, one small model, one training run each, and easy questions. The fact run had only 20 examples, all alike. More varied examples or fewer steps might do less damage.
+
+## What lesson 7 showed
+**When is changing the weights worth it?**
+- **For a narrow, repeated task that must stay private or offline,** when a prompt isn't enough. Tuning took the 1B model from 6/30 to 25/30.
+- **Not for adding facts.** Put them in the prompt.
+- **Not when a cheap, bigger model already does the job** and the data can be sent to it.
+- **Either way,** test on separate messages, read the replies, and test things the model wasn't trained on.
+
 ## Next
-W4: compare with Gemma 31B, Ergo and one closed model, using the same test. Check the closed model's price first. Don't change the training data to fix these five messages, or the test stops being fair.
+M1 in the [plan](../../docs/plan.md): a knowledge base. If we come back to tuning, don't change the training data to fix mistakes on the 30 test messages, or the test stops being fair.

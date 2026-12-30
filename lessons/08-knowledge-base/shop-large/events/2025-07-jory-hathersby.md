@@ -1,0 +1,4 @@
+# Jory Hathersby, July 2025
+- Upstairs room. 18 tickets sold.
+- Ordered 18 books, sold 17.
+- Guests asked for more chairs.

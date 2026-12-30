@@ -2,7 +2,7 @@
 
 Learn open-weight models hands-on, then use them to build a coding agent CLI and, later, a Cowork-style app.
 
-**Status (2026-12-28):** lessons 1–6 done: 1 ([notes](../lessons/01-meet-the-model/notes.md), [test](../evals/discount-explanation.md)), 2 ([notes](../lessons/02-call-it-from-python/notes.md), [script](../lessons/02-call-it-from-python/chat.py)), 3 ([notes](../lessons/03-compare-models/notes.md), [script](../lessons/03-compare-models/compare.py)), 4 ([notes](../lessons/04-text-to-data/notes.md), [script](../lessons/04-text-to-data/extract.py)), 5 ([notes](../lessons/05-call-a-tool/notes.md), [script](../lessons/05-call-a-tool/tool.py)) and 6 ([notes](../lessons/06-add-the-loop/notes.md), [script](../lessons/06-add-the-loop/agent.py)). Agent step 1 is paused after part 2: part 1 (read) works with Gemma 12B and 31B, and part 2 (edit with approval) passes its tests with a fake model but hasn't been tried with a real one. Now: W4 in [Track B](#track-b-change-the-weights); W1–W3 are done. On shop tickets, the original model scored 6/30 with examples, the tuned one 25/30 and an overtrained one 11/30 ([notes](../lessons/07-change-the-weights/notes.md), [script](../lessons/07-change-the-weights/inspect_model.py)). Basics are in [how models work](how-models-work.md).
+**Status (2026-12-29):** lessons 1–6 done: 1 ([notes](../lessons/01-meet-the-model/notes.md), [test](../evals/discount-explanation.md)), 2 ([notes](../lessons/02-call-it-from-python/notes.md), [script](../lessons/02-call-it-from-python/chat.py)), 3 ([notes](../lessons/03-compare-models/notes.md), [script](../lessons/03-compare-models/compare.py)), 4 ([notes](../lessons/04-text-to-data/notes.md), [script](../lessons/04-text-to-data/extract.py)), 5 ([notes](../lessons/05-call-a-tool/notes.md), [script](../lessons/05-call-a-tool/tool.py)) and 6 ([notes](../lessons/06-add-the-loop/notes.md), [script](../lessons/06-add-the-loop/agent.py)). Agent step 1 is paused after part 2: part 1 (read) works with Gemma 12B and 31B, and part 2 (edit with approval) passes its tests with a fake model but hasn't been tried with a real one. Now: M2 in [Track D](#track-d-memory-and-context). Part 1 is done: on 199 pages, search by meaning scored 9/12 and pasting everything in 11/12, a tie, at about 1/28 of the cost. Letting the agent choose its searches scored 10/12, also a tie. Next: a hands-on deep dive into Cognee, to learn how it works and how an agent could use it, not to pick a winner. Then choose the agent's memory. M1 is done ([notes](../lessons/08-knowledge-base/notes.md)): pasting in all 39 pages scored 12/12, and the agent opening pages itself 9/12, because it stopped too soon; W1–W4 in [Track B](#track-b-change-the-weights) are done. On shop tickets, the original model scored 6/30 with examples, the tuned one 25/30 and an overtrained one 11/30. With examples and no tuning, Gemma 31B and Claude Haiku 5.5 scored 29/30 and Ergo 30/30. Training the 1B model on a made-up fact worked worse than putting the fact in the prompt, and damaged its other answers ([notes](../lessons/07-change-the-weights/notes.md), [script](../lessons/07-change-the-weights/inspect_model.py)). Basics are in [how models work](how-models-work.md).
 
 ## How we work
 - Go slowly: explain the idea in plain language, write a small script together, run it, change something, then discuss.
@@ -68,7 +68,7 @@ The task: turn made-up bike shop messages into job tickets, using the shop's own
 - Setup: [ADR 0002](adr/0002-fine-tuning-setup.md). Files go in `lessons/07-change-the-weights/`.
 - Keep the test messages apart from the training data, and score every model the same way.
 - Try the cheapest fix first: a better prompt, then facts in the context, then a forced format, then tuning.
-- Fine-tuning suits format, style and narrow tasks. It is unreliable for adding facts, which W4 tests.
+- Fine-tuning suits format, style and narrow tasks. It is unreliable for adding facts: in W4, the trained fact spread to other days and shops.
 - Check the closed model's price before W4.
 - **Later, after the coding test set:** F6, use a tuned model in the agent; F7, train on correct tool requests and measure the agent again.
 
@@ -145,30 +145,40 @@ Both cloud models go through OpenRouter, Bedrock only, and any file the agent re
 ## Track D: memory and context
 **Context** is what the model sees in one call. **Memory** is what our program saves and chooses to put back in later. The model itself remembers nothing between calls (lesson 2).
 
-Shortened on 2026-12-28 from five lessons to three.
+Changed on 2026-12-29 from three sessions to two. The focus is a **knowledge base** (what a business knows), not remembering chats. The example is a made-up bookshop that supplies schools and runs author events, where past events, problems and rules that change matter to each new order.
 
 | Session | Do | Learn |
 |---|---|---|
-| M1. Fill the context | Give the agent a long job; compare keeping everything, trimming and summarising | What gets lost, and what it costs |
-| M2. Memory by hand | Let the agent save short notes to a file and read them in a new chat | What is worth remembering, and how notes go stale |
-| M3. Search, then a product | Find the right note with EmbeddingGemma; then try Cognee, running locally with Ollama | How memory products find things, and when one is worth it |
+| M1. Plain pages | Answer questions with no pages, all pages pasted in, or the agent opening the pages it needs; then let it update the pages from new reports, with approval | What a simple memory can do, and whether an agent can keep it correct |
+| M2. Search, then a product | On 199 pages, compare pasting everything, opening pages, linked pages and search by meaning with EmbeddingGemma; then try Cognee, running locally with Ollama | How memory products find things, and when one is worth it |
 
-- Use the same small memory test for M2 and M3, including facts that change and facts that were never given. A product has to beat our simple notes file.
-- AWS Context is optional reading: how company-wide context differs from one agent's memory.
+- Files for M1 go in `lessons/08-knowledge-base/`. The memory is a folder of Markdown pages with an index.
+- Use the same questions in M2, with more pages. A product has to beat the plain pages.
+- Offer an ADR in M2, when we choose how the real agent stores its knowledge.
+- Saved pages can carry a hidden instruction into later chats, so one M1 report contains one.
 - **Cognee:** open source; builds a graph and a search index from text ([local guide](https://docs.cognee.ai/guides/local-ollama)). Its guide uses Llama 3.1 8B. **Unverified:** whether it works well with Gemma 12B in 18 GB.
-- **AWS Context:** a managed service that maps a company's data into a graph for agents to query; generally available since 2026-12-01 ([announcement](https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation)). It solves a different problem from Cognee. Creating and storing the graph is free for supported AWS data services; check other costs first.
-- **Others to know about, not try yet:** Mem0, Zep/Graphiti, Letta and Amazon Bedrock AgentCore Memory.
-- Saved memory can carry a hidden instruction into later chats, so repeat lesson 6's `hidden` test here.
+  - Read on 2026-12-29 (version 1.6.21; not installed yet): `remember()` splits text into chunks, has a model pull out entities and relationships, and stores a graph and embeddings; `recall()` searches them and answers. Its databases run on this Mac.
+  - Before the first run: set `TELEMETRY_DISABLED=1`, because it sends usage data by default. Set both the chat model and the embedding model, because either one left out falls back to OpenAI. It also loads the project's `.env` by itself.
+  - Still to check: search types, conflicting facts, connecting it to an agent, and keeping OpenRouter on Amazon Bedrock only.
+- **AWS Context (optional, after Cognee):** a managed service that maps a company's data into a graph for agents to query; generally available since 2026-12-01 ([announcement](https://www.aboutamazon.com/news/aws/aws-context-launches-free-context-graph-creation)). It suits a company knowledge base, but needs an AWS account. Check setup and [costs](https://aws.amazon.com/data/context/pricing/) first.
+- **Others to know about:** Mem0 (facts from chats), Graphiti/Zep (facts that change over time), Basic Memory, Letta, LangMem and Amazon Bedrock AgentCore Memory.
 
 ## Order
-Lessons 1–6 → agent step 1, parts 1–2 → **W1–W4 → M1–M3** → agent step 1, part 3 → agent step 2 (test set) → F6–F7 → agent steps 3–5 → last lesson: Jev.
+Lessons 1–6 → agent step 1, parts 1–2 → **W1–W4 → M1–M2** → agent step 1, part 3 → agent step 2 (test set) → F6–F7 → agent steps 3–5 → last lesson: Jev.
 
-Changed on 2026-12-28, to spend time on weights and then memory. F6–F7 wait for the test set because they need a score to improve. M2 saves its notes to a simple file, because saved sessions (agent step 3) now come later.
+Changed on 2026-12-28, to spend time on weights and then memory. F6–F7 wait for the test set because they need a score to improve. M1 and M2 replaced M1–M3 on 2026-12-29.
 
 ## Decisions
 - [ADR 0001](adr/0001-tool-calls.md): use the built-in `tools` setting, and check every request.
 - [ADR 0002](adr/0002-fine-tuning-setup.md): fine-tune Gemma 3 1B on the Mac, with MLX and LoRA.
 - 2026-12-26: Gemma 4 31B is the agent's default model, with a switch for Gemma 4 12B and Ergo.
+
+## To do
+- [ ] **Work out when my agent would need fine-tuning, once it has memory** (added 2026-12-29). Memory should cover knowledge, so what is left for tuning? After M2 and the coding test set, and before F6:
+  1. Collect the agent's real mistakes.
+  2. Sort each one: it lacked the information, it had the information but didn't follow it, or the task was too hard.
+  3. Paste the right information into the prompt and try again. Only mistakes that remain, and keep repeating, are candidates for tuning.
+  4. If there are none, skip F6–F7. Then update [choosing a model](choosing-a-model.md), section 5.
 
 ## Open questions
 None for step 1. ADRs for "own loop first, then Deep Agents" and for the models and providers were offered and skipped on 2026-12-26.

@@ -1,0 +1,22 @@
+# Lesson 7, part W4: teach one made-up fact. Run make_fact.py first, then this from the project folder:
+#   uv run --no-project --python 3.13 --with 'mlx-lm[train]==0.32.2' mlx_lm.lora --config lessons/07-change-the-weights/fact.yaml
+# The model settings match train.yaml. Only the data and the number of steps differ.
+model: mlx-community/gemma-3-1b-it-bf16
+train: true
+data: lessons/07-change-the-weights/data/fact
+adapter_path: lessons/07-change-the-weights/adapters/fact
+
+fine_tune_type: lora
+num_layers: 16  # the last 16 of 26
+lora_parameters: {rank: 8, dropout: 0.0, scale: 20.0}  # the tool's defaults
+mask_prompt: true  # learn to write the answer, not the question
+
+batch_size: 4  # questions per step
+iters: 100  # steps; 20 questions / 4 per step = 5 steps to see each once, so each is seen 20 times
+learning_rate: 0.00005  # size of each nudge
+seed: 0
+
+steps_per_report: 10
+steps_per_eval: 10
+val_batches: -1  # use every validation question
+save_every: 1000  # only the final add-on is needed

@@ -132,7 +132,9 @@ Only the weights. The settings, tokenizer, formula and calculator stay the same.
 - Tuned weights only fit the model they were trained on.
 
 ## 8. When to use what
-**Open or closed?** Start with a frontier model unless the data must stay with you, the task is narrow and repeated many times, it must work offline, the model mustn't change, or you want to alter it freely.
+The fuller answer, with our test results, is in [choosing a model](choosing-a-model.md).
+
+**Open or closed?** Start with a good cloud model, open or closed, unless the data must stay with you, the task is narrow and repeated many times, it must work offline, the model mustn't change, or you want to alter it freely.
 
 **Change the weights?** Try the cheapest fix first: a better prompt with examples, then facts in the context, then a forced format, then fine-tuning. In short: **missing facts → context; wrong behaviour → maybe weights.**
 

@@ -113,11 +113,14 @@ def summary(rows):
     return "\n".join(lines)
 
 
-def save(rows, mode, adapter=None):
+def save(rows, mode, adapter=None, name="gemma1b", model=MODEL, notes=""):
+    """Save every reply. score_cloud.py passes its own name, model and notes."""
     label = f"tuned-{adapter}-{mode}" if adapter else mode
-    path = FOLDER / "results" / f"gemma1b-{label}-{datetime.now():%Y%m%d-%H%M%S}.md"
+    path = FOLDER / "results" / f"{name}-{label}-{datetime.now():%Y%m%d-%H%M%S}.md"
     path.parent.mkdir(exist_ok=True)
-    text = [f"# {MODEL}, {f'tuned ({adapter})' if adapter else 'original weights'}, {mode} prompt", "", "```text", summary(rows), "```"]
+    text = [f"# {model}, {f'tuned ({adapter})' if adapter else 'original weights'}, {mode} prompt", "", "```text", summary(rows), "```"]
+    if notes:
+        text += ["", notes]
     for number, r in enumerate(rows, 1):
         text += ["", f"## {number}. {r['kind']}: {'right' if r['right'] else 'WRONG'}", "", f"> {r['message']}", "",
                  f"Expected: `{json.dumps(r['expected'])}`", "", "Reply:", "", "~~~text", r["reply"], "~~~"]

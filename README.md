@@ -5,6 +5,7 @@ A small coding agent for open-weight models, built to learn how agents work. See
 **Guides to come back to**
 - [How an open-weight model works](docs/how-models-work.md): weights, tokens, layers and fine-tuning, in plain language
 - [Which model for which job](docs/model-guide.md)
+- [Choosing a model](docs/choosing-a-model.md): open or closed, small or large, where it runs, and when to tune
 
 **So far** it can list, read and edit files in one folder. It shows you every edit and asks first. It can't run commands yet.
 

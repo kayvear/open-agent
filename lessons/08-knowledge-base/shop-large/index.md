@@ -1,0 +1,215 @@
+# Bookshop knowledge base
+Lantern Street Books sells books, supplies schools and runs author events. Everything here is made up.
+
+One line per page. Newer rules can replace older ones.
+
+## Authors
+- `authors/alva-wexcombe.md`: Alva Wexcombe: what they write, publisher and events
+- `authors/bram-hathersby.md`: Bram Hathersby: what they write, publisher and events
+- `authors/bram-overwick.md`: Bram Overwick: what they write, publisher and events
+- `authors/cleo-hathersby.md`: Cleo Hathersby: what they write, publisher and events
+- `authors/cleo-quillfeather.md`: Cleo Quillfeather: what they write, publisher and events
+- `authors/cleo-sandiway.md`: Cleo Sandiway: what they write, publisher and events
+- `authors/cleo-tansley.md`: Cleo Tansley: what they write, publisher and events
+- `authors/dara-brindlecombe.md`: Dara Brindlecombe: what they write, publisher and events
+- `authors/dara-overwick.md`: Dara Overwick: what they write, publisher and events
+- `authors/edda-hathersby.md`: Edda Hathersby: what they write, publisher and events
+- `authors/edda-wexcombe.md`: Edda Wexcombe: what they write, publisher and events
+- `authors/falk-hathersby.md`: Falk Hathersby: what they write, publisher and events
+- `authors/gwil-quillfeather.md`: Gwil Quillfeather: what they write, publisher and events
+- `authors/gwil-sandiway.md`: Gwil Sandiway: what they write, publisher and events
+- `authors/hana-wexcombe.md`: Hana Wexcombe: what they write, publisher and events
+- `authors/ivor-thornquist.md`: Ivor Thornquist: what they write, publisher and events
+- `authors/ivor-wexcombe.md`: Ivor Wexcombe: what they write, publisher and events
+- `authors/ivor-yarrowdale.md`: Ivor Yarrowdale: what they write, publisher and events
+- `authors/jory-hathersby.md`: Jory Hathersby: what they write, publisher and events
+- `authors/juno-abara.md`: Juno Abara: what she writes, publisher and events
+- `authors/kaia-overwick.md`: Kaia Overwick: what they write, publisher and events
+- `authors/kaia-pellworth.md`: Kaia Pellworth: what they write, publisher and events
+- `authors/lorn-brindlecombe.md`: Lorn Brindlecombe: what they write, publisher and events
+- `authors/lorn-pellworth.md`: Lorn Pellworth: what they write, publisher and events
+- `authors/lorn-quillfeather.md`: Lorn Quillfeather: what they write, publisher and events
+- `authors/mabel-marrowby.md`: Mabel Marrowby: what they write, publisher and events
+- `authors/mabel-pellworth.md`: Mabel Pellworth: what they write, publisher and events
+- `authors/mabel-quillfeather.md`: Mabel Quillfeather: what they write, publisher and events
+- `authors/miles-corran.md`: Miles Corran: what he writes, publisher and events
+- `authors/nils-hathersby.md`: Nils Hathersby: what they write, publisher and events
+- `authors/nils-pellworth.md`: Nils Pellworth: what they write, publisher and events
+- `authors/nora-vale.md`: Nora Vale: what she writes, publisher and events
+- `authors/orla-brindlecombe.md`: Orla Brindlecombe: what they write, publisher and events
+- `authors/orla-marrowby.md`: Orla Marrowby: what they write, publisher and events
+- `authors/piet-brindlecombe.md`: Piet Brindlecombe: what they write, publisher and events
+- `authors/piet-marrowby.md`: Piet Marrowby: what they write, publisher and events
+- `authors/runa-overwick.md`: Runa Overwick: what they write, publisher and events
+- `authors/runa-quillfeather.md`: Runa Quillfeather: what they write, publisher and events
+- `authors/runa-wexcombe.md`: Runa Wexcombe: what they write, publisher and events
+- `authors/runa-yarrowdale.md`: Runa Yarrowdale: what they write, publisher and events
+- `authors/tilda-pellworth.md`: Tilda Pellworth: what they write, publisher and events
+- `authors/tilda-yarrowdale.md`: Tilda Yarrowdale: what they write, publisher and events
+- `authors/tom-ashby.md`: Tom Ashby: what he writes, publisher and events
+- `authors/ulf-overwick.md`: Ulf Overwick: what they write, publisher and events
+- `authors/vera-brindlecombe.md`: Vera Brindlecombe: what they write, publisher and events
+- `authors/vera-quillfeather.md`: Vera Quillfeather: what they write, publisher and events
+
+## Customers
+- `customers/ashgate-college.md`: Ashgate College: orders and contact
+- `customers/ashgate-primary.md`: Ashgate Primary: orders and contact
+- `customers/ashgate-reading-group.md`: Ashgate Reading Group: orders and contact
+- `customers/coldwater-college.md`: Coldwater College: orders and contact
+- `customers/coldwater-primary.md`: Coldwater Primary: orders and contact
+- `customers/coldwater-reading-group.md`: Coldwater Reading Group: orders and contact
+- `customers/eastmere-college.md`: Eastmere College: orders and contact
+- `customers/eastmere-primary.md`: Eastmere Primary: orders and contact
+- `customers/eastmere-reading-group.md`: Eastmere Reading Group: orders and contact
+- `customers/fernley-college.md`: Fernley College: orders and contact
+- `customers/fernley-primary.md`: Fernley Primary: orders and contact
+- `customers/fernley-reading-group.md`: Fernley Reading Group: orders and contact
+- `customers/greta-moss.md`: Greta Moss: reading and orders
+- `customers/harbour-care-home.md`: Harbour Care Home: reading and orders
+- `customers/hillside-primary.md`: Hillside Primary: orders and contact
+- `customers/kingsholt-college.md`: Kingsholt College: orders and contact
+- `customers/kingsholt-primary.md`: Kingsholt Primary: orders and contact
+- `customers/kingsholt-reading-group.md`: Kingsholt Reading Group: orders and contact
+- `customers/millbrook-college.md`: Millbrook College: orders and contact
+- `customers/millbrook-primary.md`: Millbrook Primary: orders and contact
+- `customers/millbrook-reading-group.md`: Millbrook Reading Group: orders and contact
+- `customers/oakhurst-college.md`: Oakhurst College: orders and contact
+- `customers/oakhurst-primary.md`: Oakhurst Primary: orders and contact
+- `customers/redbridge-college.md`: Redbridge College: orders and contact
+- `customers/redbridge-primary.md`: Redbridge Primary: orders and contact
+- `customers/redbridge-reading-group.md`: Redbridge Reading Group: orders and contact
+- `customers/riverside-academy.md`: Riverside Academy: orders and contact
+- `customers/stonecross-college.md`: Stonecross College: orders and contact
+- `customers/stonecross-primary.md`: Stonecross Primary: orders and contact
+- `customers/stonecross-reading-group.md`: Stonecross Reading Group: orders and contact
+- `customers/tuesday-book-club.md`: Tuesday Book Club: reading and orders
+- `customers/westbury-primary.md`: Westbury Primary: orders and contact
+- `customers/westbury-reading-group.md`: Westbury Reading Group: orders and contact
+
+## Events
+- `events/2024-01-hana-wexcombe.md`: Hana Wexcombe's event, January 2024
+- `events/2024-01-kaia-pellworth.md`: Kaia Pellworth's event, January 2024
+- `events/2024-02-orla-marrowby.md`: Orla Marrowby's event, February 2024
+- `events/2024-03-cleo-sandiway.md`: Cleo Sandiway's event, March 2024
+- `events/2024-03-ulf-overwick.md`: Ulf Overwick's event, March 2024
+- `events/2024-04-hana-wexcombe.md`: Hana Wexcombe's event, April 2024
+- `events/2024-04-ivor-wexcombe.md`: Ivor Wexcombe's event, April 2024
+- `events/2024-05-cleo-tansley.md`: Cleo Tansley's event, May 2024
+- `events/2024-05-tilda-yarrowdale.md`: Tilda Yarrowdale's event, May 2024
+- `events/2024-06-edda-wexcombe.md`: Edda Wexcombe's event, June 2024
+- `events/2024-06-gwil-quillfeather.md`: Gwil Quillfeather's event, June 2024
+- `events/2024-07-orla-brindlecombe.md`: Orla Brindlecombe's event, July 2024
+- `events/2024-08-lorn-brindlecombe.md`: Lorn Brindlecombe's event, August 2024
+- `events/2024-08-nils-hathersby.md`: Nils Hathersby's event, August 2024
+- `events/2024-09-orla-brindlecombe.md`: Orla Brindlecombe's event, September 2024
+- `events/2024-09-vera-quillfeather.md`: Vera Quillfeather's event, September 2024
+- `events/2024-10-cleo-hathersby.md`: Cleo Hathersby's event, October 2024
+- `events/2024-10-cleo-quillfeather.md`: Cleo Quillfeather's event, October 2024
+- `events/2024-11-dara-brindlecombe.md`: Dara Brindlecombe's event, November 2024
+- `events/2024-11-mabel-quillfeather.md`: Mabel Quillfeather's event, November 2024
+- `events/2025-01-mabel-quillfeather.md`: Mabel Quillfeather's event, January 2025
+- `events/2025-01-tilda-pellworth.md`: Tilda Pellworth's event, January 2025
+- `events/2025-02-dara-overwick.md`: Dara Overwick's event, February 2025
+- `events/2025-02-ivor-yarrowdale.md`: Ivor Yarrowdale's event, February 2025
+- `events/2025-02-miles-corran.md`: Miles Corran's talk, February 2025
+- `events/2025-03-ivor-yarrowdale.md`: Ivor Yarrowdale's event, March 2025
+- `events/2025-03-tilda-pellworth.md`: Tilda Pellworth's event, March 2025
+- `events/2025-04-falk-hathersby.md`: Falk Hathersby's event, April 2025
+- `events/2025-04-lorn-brindlecombe.md`: Lorn Brindlecombe's event, April 2025
+- `events/2025-05-bram-overwick.md`: Bram Overwick's event, May 2025
+- `events/2025-05-kaia-overwick.md`: Kaia Overwick's event, May 2025
+- `events/2025-05-nora-vale.md`: Nora Vale's reading, May 2025
+- `events/2025-06-gwil-sandiway.md`: Gwil Sandiway's event, June 2025
+- `events/2025-07-jory-hathersby.md`: Jory Hathersby's event, July 2025
+- `events/2025-07-orla-marrowby.md`: Orla Marrowby's event, July 2025
+- `events/2025-08-bram-hathersby.md`: Bram Hathersby's event, August 2025
+- `events/2025-08-kaia-pellworth.md`: Kaia Pellworth's event, August 2025
+- `events/2025-09-ada-finlay.md`: Ada Finlay's poetry evening, September 2025
+- `events/2025-09-lorn-quillfeather.md`: Lorn Quillfeather's event, September 2025
+- `events/2025-09-runa-overwick.md`: Runa Overwick's event, September 2025
+- `events/2025-10-runa-yarrowdale.md`: Runa Yarrowdale's event, October 2025
+- `events/2025-10-vera-brindlecombe.md`: Vera Brindlecombe's event, October 2025
+- `events/2025-11-gwil-quillfeather.md`: Gwil Quillfeather's event, November 2025
+- `events/2025-11-mabel-pellworth.md`: Mabel Pellworth's event, November 2025
+- `events/2025-11-tom-ashby.md`: Tom Ashby's talk, November 2025
+- `events/2026-01-edda-hathersby.md`: Edda Hathersby's event, January 2026
+- `events/2026-01-piet-brindlecombe.md`: Piet Brindlecombe's event, January 2026
+- `events/2026-02-nils-hathersby.md`: Nils Hathersby's event, February 2026
+- `events/2026-02-rosa-lindqvist.md`: Rosa Lindqvist's cookbook evening, February 2026
+- `events/2026-02-runa-quillfeather.md`: Runa Quillfeather's event, February 2026
+- `events/2026-03-alva-wexcombe.md`: Alva Wexcombe's event, March 2026
+- `events/2026-03-tilda-yarrowdale.md`: Tilda Yarrowdale's event, March 2026
+- `events/2026-04-ivor-thornquist.md`: Ivor Thornquist's event, April 2026
+- `events/2026-04-mabel-pellworth.md`: Mabel Pellworth's event, April 2026
+- `events/2026-05-cleo-sandiway.md`: Cleo Sandiway's event, May 2026
+- `events/2026-05-nils-pellworth.md`: Nils Pellworth's event, May 2026
+- `events/2026-05-owen-pike.md`: Owen Pike's gardening talk, May 2026
+- `events/2026-06-juno-abara.md`: Juno Abara's comics afternoon, June 2026
+- `events/2026-06-piet-brindlecombe.md`: Piet Brindlecombe's event, June 2026
+- `events/2026-07-runa-wexcombe.md`: Runa Wexcombe's event, July 2026
+- `events/2026-08-mabel-marrowby.md`: Mabel Marrowby's event, August 2026
+- `events/2026-09-cleo-tansley.md`: Cleo Tansley's event, September 2026
+- `events/2026-09-lena-hart.md`: Lena Hart's crime night, September 2026
+- `events/2026-10-paul-renn.md`: Paul Renn's short stories, October 2026
+- `events/2026-10-piet-marrowby.md`: Piet Marrowby's event, October 2026
+- `events/2026-11-ivor-thornquist.md`: Ivor Thornquist's event, November 2026
+- `events/2026-11-lorn-pellworth.md`: Lorn Pellworth's event, November 2026
+
+## Problems
+- `problems/2024-03-broken-till.md`: Till drawer stuck, March 2024
+- `problems/2024-05-lost-parcel.md`: Parcel lost in the post, May 2024
+- `problems/2024-07-hot-window.md`: Faded window display, July 2024
+- `problems/2024-09-newsletter.md`: Newsletter sent twice, September 2024
+- `problems/2024-11-heating.md`: No heating, November 2024
+- `problems/2025-01-stock-count.md`: Stock count was wrong, January 2025
+- `problems/2025-03-website.md`: Website showed old prices, March 2025
+- `problems/2025-04-alarm.md`: False alarm, April 2025
+- `problems/2025-07-gift-cards.md`: Gift cards not working, July 2025
+- `problems/2025-10-late-school-books.md`: School books that came late, October 2025
+- `problems/2025-11-card-reader.md`: Card reader stopped at an event, November 2025
+- `problems/2025-12-refused-returns.md`: Returns a publisher refused, December 2025
+- `problems/2026-01-wrong-edition.md`: Wrong edition ordered, January 2026
+- `problems/2026-02-shelf.md`: Shelf came loose, February 2026
+- `problems/2026-03-double-booking.md`: Room booked twice, March 2026
+- `problems/2026-04-chairs.md`: Not enough chairs, April 2026
+- `problems/2026-05-microphone.md`: Microphone hum, May 2026
+- `problems/2026-08-damp-stock.md`: Damp books in the store room, August 2026
+- `problems/2026-10-printer.md`: Label printer jammed, October 2026
+
+## Publishers
+- `publishers/alder-press.md`: Alder Press: delivery and returns
+- `publishers/brightwater.md`: Brightwater: delivery and returns
+- `publishers/cobalt-house.md`: Cobalt House: delivery and returns
+- `publishers/dunmore.md`: Dunmore: delivery and returns
+- `publishers/finch-and-field.md`: Finch & Field: contact and returns
+- `publishers/gable-and-reed.md`: Gable & Reed: delivery and returns
+- `publishers/hollin-press.md`: Hollin Press: delivery and returns
+- `publishers/inkwell-north.md`: Inkwell North: delivery and returns
+- `publishers/juniper-lane.md`: Juniper Lane: delivery and returns
+- `publishers/kittiwake.md`: Kittiwake: delivery and returns
+- `publishers/larch-house.md`: Larch House: delivery and returns
+- `publishers/merrow-books.md`: Merrow Books: delivery and returns
+- `publishers/nettlefold.md`: Nettlefold: delivery and returns
+- `publishers/orchard-gate.md`: Orchard Gate: delivery and returns
+- `publishers/pinfold-press.md`: Pinfold Press: delivery and returns
+- `publishers/quayside.md`: Quayside: delivery and returns
+- `publishers/rookery-books.md`: Rookery Books: delivery and returns
+
+## Rules
+- `rules/2024-02-opening-hours.md`: Opening hours
+- `rules/2024-04-gift-cards.md`: Gift cards
+- `rules/2024-08-school-discount.md`: Discount for schools
+- `rules/2024-10-staff-purchases.md`: Books for staff
+- `rules/2025-01-event-orders.md`: How many books to order for an event
+- `rules/2025-02-ticket-refunds.md`: Refunds on event tickets
+- `rules/2025-04-second-hand.md`: Second-hand books
+- `rules/2025-06-lost-property.md`: Lost property
+- `rules/2025-08-upstairs-room.md`: Using the upstairs room
+- `rules/2025-10-window-display.md`: Window displays
+- `rules/2025-12-food.md`: Food at events
+- `rules/2026-01-gift-wrapping.md`: Gift wrapping
+- `rules/2026-03-large-school-orders.md`: Large orders from schools
+- `rules/2026-04-event-stock.md`: Event stock levels
+- `rules/2026-06-cancellations.md`: Guests who cancel
+- `rules/2026-07-childrens-events.md`: Children's events
+- `rules/2026-09-dogs.md`: Dogs in the shop
