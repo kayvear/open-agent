@@ -1,6 +1,6 @@
 # How an open-weight model works
 
-A plain-language reference, written on 2026-12-28 from our questions during lesson 7. It uses Gemma 3 1B, which is on my Mac, and compares it with Gemma 4 31B and Ergo. Examples marked "toy" are made up.
+A short reference, written on 2026-12-28 alongside lesson 7. It uses Gemma 3 1B, running locally, and compares it with Gemma 4 31B and Ergo. Examples marked "toy" are made up.
 
 **In one line:** text goes in, rounds of calculation use the weights, and a guess for the next token comes out. Change the weights and you change the guesses.
 
@@ -152,4 +152,4 @@ The fuller answer, with our test results, is in [choosing a model](choosing-a-mo
 | LoRA | Training a small extra set of weights and leaving the originals alone |
 
 ## Sources
-Counted from the published files, except where noted: [Gemma 3 1B](https://huggingface.co/mlx-community/gemma-3-1b-it-bf16) (the copy on my Mac), [Gemma 4 31B](https://huggingface.co/google/gemma-4-31B-it) and [Ergo](https://huggingface.co/Amazon-FMR/Ergo). Ergo's 55 billion active weights is from its maker.
+Counted from the published files, except where noted: [Gemma 3 1B](https://huggingface.co/mlx-community/gemma-3-1b-it-bf16) (the local copy), [Gemma 4 31B](https://huggingface.co/google/gemma-4-31B-it) and [Ergo](https://huggingface.co/Amazon-FMR/Ergo). Ergo's 55 billion active weights is from its maker.

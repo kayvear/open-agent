@@ -13,7 +13,7 @@
 
 "Clean" means a program could read the reply exactly as sent. **The values were right in every run,** and nothing was invented.
 
-## What I learned
+## Findings
 - **Understanding and layout are separate skills.** Both models got every value right, yet no reply was usable when we only asked. Each one had ``` marks around the JSON, even though the prompt said "Reply with the JSON only".
 - **A bigger model didn't fix a habit.** Gemma 31B did the same as Gemma 12B. The fix belongs in the program.
 - **Forcing works because the host picks the tokens.** The model suggests, and Ollama or Bedrock skips anything that breaks the format.

@@ -1,13 +1,13 @@
 # Open Agent
 
-A small coding agent for open-weight models, built to learn how agents work. See the [plan](docs/plan.md).
+A hands-on project that experiments with open-weight models and uses them to build a small coding agent. It covers prompting, tool use, fine-tuning, memory and model comparisons. See the [plan and results](docs/plan.md).
 
-**Guides to come back to**
-- [How an open-weight model works](docs/how-models-work.md): weights, tokens, layers and fine-tuning, in plain language
+**Guides**
+- [How an open-weight model works](docs/how-models-work.md): weights, tokens, layers and fine-tuning
 - [Which model for which job](docs/model-guide.md)
 - [Choosing a model](docs/choosing-a-model.md): open or closed, small or large, where it runs, and when to tune
 
-**So far** it can list, read and edit files in one folder, and run commands. It shows you every edit and command, and asks first.
+**The agent** can list, read and edit files in one folder, and run commands. It shows you every edit and command, and asks first.
 
 ## Set up
 1. Install [uv](https://docs.astral.sh/uv/).

@@ -22,7 +22,7 @@ Four models answered the same [six questions](questions.md), three times each. I
 
 The cloud models went through OpenRouter, which was told to use only Amazon Bedrock.
 
-## What I learned
+## Findings
 - **Extra size helped with the harder questions.** Gemma 31B beat Gemma 12B on code and on the faulty explanation. They tied on everything else.
 - **The best score isn't always the best choice.** With thinking on, Gemma 31B matched Ergo's 18/18 for about an eighth of the cost. Ergo was quicker.
 - **Thinking helped with judgement, not with easy work.** It took Gemma 31B from 2/3 to a clear 3/3 on the faulty explanation. Its code already passed without thinking, using about 200 tokens instead of about 1,400. Overall, thinking cost about four times as much.
@@ -32,7 +32,7 @@ The cloud models went through OpenRouter, which was told to use only Amazon Bedr
 - **A model may receive more than we send.** Both cloud models knew the date, probably from a hidden message added on the way. They sometimes said December 25, which was the date in UTC.
 - **Free cloud models can be too busy to use.** The free Gemma 31B refused twice, so I used the paid version.
 
-## My predictions
+## Predictions
 | Prediction | Result |
 |---|---|
 | Gemma 12B won't add false details about Canberra | Right |
@@ -50,16 +50,16 @@ The cloud models went through OpenRouter, which was told to use only Amazon Bedr
 - Questions 2, 4 and 6 were too easy to separate the models.
 
 ## For the agent
-Claude's suggestion, still for me to decide:
+Suggested roles, based on these results:
 
 | Use | Model |
 |---|---|
 | Everyday work | Gemma 31B, thinking off |
 | Planning, checking and tricky changes | Gemma 31B, thinking on |
 | When Gemma gets stuck | Ergo |
-| Private code | Gemma 12B on my Mac, with tests |
+| Private code | Gemma 12B, run locally, with tests |
 
-- Run tests on the code a model writes, and show me commands before they run. `check.py` does a small version of this.
+- Run tests on the code a model writes, and show commands to the user before they run. `check.py` does a small version of this.
 - Wait and retry, or switch models, when a cloud model is busy.
 - Use harder tasks in the agent's test set, and score the verdict and the reasons separately.
 

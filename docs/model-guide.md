@@ -1,8 +1,8 @@
 # Which model for which job
 
-A personal reference for choosing smaller and open models. **Checked 2026-12-24.** Prices are US dollars per million tokens (in / out) on OpenRouter, and change often.
+A reference for choosing smaller and open models. **Checked 2026-12-24.** Prices are US dollars per million tokens (in / out) on OpenRouter, and change often.
 
-**Tried** means I've used it for this project. Everything else is based on what the maker or OpenRouter says, so test it before relying on it.
+**Tried** means it has been used in this project. Everything else is based on what the maker or OpenRouter says, so test it before relying on it.
 
 ## Start with the job
 1. **Can ordinary code do it?** Sums, dates, exact matches and fixed rules don't need a model.
@@ -77,8 +77,8 @@ One small task each, with made-up data:
 
 Leave the others until a real need comes up.
 
-## My results
-| Date | Model | Job | Worked? | What I noticed |
+## Results
+| Date | Model | Job | Worked? | Notes |
 |---|---|---|---|---|
 | 2026-12-24 | Qwen3.5 9B | Check a faulty explanation, thinking off | Only with a "work out each line" prompt | Fast and confident when wrong ([lesson 2](../lessons/02-call-it-from-python/notes.md)) |
 | 2026-12-24 | Gemma 4 12B | Check a faulty explanation, thinking on | Yes, in one run | Took 47 s ([lesson 1](../lessons/01-meet-the-model/notes.md)) |

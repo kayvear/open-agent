@@ -10,7 +10,7 @@ uv run lessons/02-call-it-from-python/chat.py hello
 
 The script uses the `openai` package, but only as a client. It talks to Ollama on this machine, not to OpenAI.
 
-## What I learned
+## Findings
 - **The model remembers nothing between calls.** The program resends the chat each time, and pays for those tokens each time.
 - **The system prompt is just another message.** Its wording can decide whether the answer is right.
 - **With thinking off, the model needs room to work before its verdict.** Asking for short working probably made it miss mistakes.

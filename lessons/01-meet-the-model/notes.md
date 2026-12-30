@@ -9,7 +9,7 @@
 4. **Asked whether that step was intended:** it found both mistakes and gave the right method (10% is $18, doubled is $36).
 5. **Asked why it went wrong:** it called the steps hallucinated.
 
-## What I learned
+## Findings
 - **A right answer doesn't prove the explanation is right.** Score them separately.
 - **Thinking doesn't guarantee accuracy.** Its thinking had the correct method first, then a later draft replaced it with the wrong one. Its self-check still said "Accurate? Yes".
 - **It may have worked towards a known answer.** It already had $36, so it could write steps ending there without them being true. This is a likely explanation, not a proven one.

@@ -40,7 +40,7 @@
 
 The first wrong answer came at 0.5, one step later than I guessed. I was right that the English would break, at noise 1. For scale, a model that gave every possible token an equal chance would score about 12.5, so noise 2 was worse than blind guessing.
 
-### What I learned
+### Findings
 - **The early layers mattered most,** probably because every later layer relies on them.
 - **Exact answers broke before fluent English,** in both layers. The first wrong answers looked as normal as the right ones.
 - **Damage to layer 0 wasn't gradual.** It went from one wrong answer at noise 0.5 to nonsense at noise 1. Layer 12 never lost its English.
