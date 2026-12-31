@@ -50,12 +50,21 @@ Then use the four commands at the top of [lab.py](lab.py): `remember`, `graph`, 
 
 **`ask` again, after `tidy`:** the same answers from the same pages, 3 of 4 correct for both methods.
 
+**Same pages, two models ([read.py](read.py), 2026-12-30):** no search, just the three event rules, three tries per question.
+
+| Model | Adults' event (40) | Children's event (80) |
+|---|---|---|
+| Llama 3.1 8B | 0/3 | 2/3 |
+| Gemma 12B, without thinking | 3/3 | 3/3 |
+
+In one try, Llama worked out 40 in its explanation but answered 30. So plain search's wrong answer came from the reading, not the search.
+
 **What this suggests**
 - On these questions, the map added nothing over plain search, and on the event questions it found worse pages.
 - Finding the right page and reading it properly are separate jobs, and either can fail. Checking what the model was given shows which one did.
 - A small model shouldn't mark facts as replaced on its own. It could suggest the change for a person to approve.
 
-**Limits:** four questions, nine pages, three passages per search, and one small model that drew the map, judged the conflicts and wrote the answers. This isn't a verdict on Cognee with a stronger model.
+**Limits:** four questions, nine pages, three passages per search, and one small model that drew the map, judged the conflicts and wrote the answers. This isn't a verdict on Cognee with a stronger model. The reading test covers two questions about one set of rules, and doesn't show whether Gemma 12B would draw a better map.
 
 
 **From testing the script on the two school discount pages:**

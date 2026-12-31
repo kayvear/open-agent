@@ -12,7 +12,7 @@ Hands-on experiments with open-weight models, leading to a coding agent CLI and,
 | M2: search tests | Done | On 199 pages, search by meaning scored 9/12 and pasting everything in 11/12: a tie, at about 1/28 of the cost. Letting the agent choose its searches scored 10/12, also a tie |
 | Agent step 1: read, edit, run commands | Done | Gemma 31B, Ergo and Gemma 12B each fixed the playground bug |
 | Agent step 2: test set ([notes](../evals/coding/notes.md)) | Done | Gemma 31B passed 5 of 5 and Ergo 4 of 5: a tie with one run each. Gemma 31B stays the default |
-| M2: Cognee ([notes](../lessons/09-cognee/notes.md)) | Session 1 done | With Llama 3.1 8B on nine pages, plain search and the map each scored 3/4. The map found worse pages on the event questions, and tidying marked two true facts as replaced |
+| M2: Cognee ([notes](../lessons/09-cognee/notes.md)) | Session 1 done | With Llama 3.1 8B on nine pages, plain search and the map each scored 3/4. The map found worse pages on the event questions, and tidying marked two true facts as replaced. Given the same three rules, Gemma 12B answered 6/6 and Llama 2/6 |
 
 Background reading: [how models work](how-models-work.md).
 
