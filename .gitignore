@@ -14,3 +14,6 @@ adapters/
 
 # Easy-to-read copies of the training data, made by make_data.py (lesson 7)
 *-readable.txt
+
+# Cognee databases and pictures (lesson 9)
+lessons/09-cognee/data/

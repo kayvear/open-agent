@@ -1,0 +1,65 @@
+# Lesson 9: how Cognee remembers
+
+**Question:** does a map of facts find the pages that search missed in [lesson 8](../08-knowledge-base/notes.md), and does Cognee notice when a new rule replaces an old one? **Started:** 2026-12-30.
+
+The aim is to see how a memory product works, not to pick a winner.
+
+## The parts
+| Part | Job |
+|---|---|
+| Llama 3.1 8B | Reads each page and lists the things and links in it. Also writes the answers |
+| EmbeddingGemma | Turns text into numbers, to match by meaning |
+| Cognee 1.6.21 | Runs the steps, and keeps the results in three local databases |
+
+Everything runs on this Mac, with Cognee's usage reports turned off ([settings](settings.env)). The exception is the picture of the map: opening it loads a drawing library and a font from the web.
+
+## How to run it
+Set up once:
+
+```bash
+ollama pull embeddinggemma
+ollama pull llama3.1:8b
+ollama create llama3.1:8b-8k -f lessons/09-cognee/Modelfile
+```
+
+Then use the four commands at the top of [lab.py](lab.py): `remember`, `graph`, `ask`, `tidy`, and `ask` again.
+
+## Set beforehand
+- Nine pages and three questions from lesson 8. The agent got the first two wrong there by not opening the page that mattered. A fourth question was added after the first run.
+- Each search gets three passages. With only nine pages, this says little about how it would do on 199.
+- Read the map against the pages before trusting any answer.
+
+## Findings
+**Nine pages, one run (2026-12-30):**
+- Loading took 179 seconds. The map had 27 things and 29 links.
+- Each link has a short label and a sentence. The sentences kept most of the rules, including "one book for every two tickets" and "April 2026 rule still applies to adults". `graph` first printed only the labels, which made the map look emptier than it was.
+- Still missing: "order 5 weeks ahead", the 4-week delay, and any link from Nora Vale to children's events.
+- One label is backwards: `event stock -> replaced_by -> 2025-01`. Its sentence, "Replaces previous rule", is right.
+- Plain search and the map each answered 3 of 3 correctly.
+- Both got Nora Vale's 80 books without seeing that the author writes for children. The map gave Llama only the January 2025 rule, which had been replaced but happens to give the same number.
+- So a fourth question asks about an event for adults, where the replaced rule gives the wrong answer (80 instead of 40).
+
+**The fourth question, one run:** both answered 80, for different reasons.
+- With the map, Llama was given only the January 2025 rule. The right rule was in the map, but the search didn't bring it back.
+- Plain search gave Llama all three event rules, and Llama still chose wrong.
+
+**`tidy`, one run (22 seconds):**
+- It didn't mark the January 2025 event rule or the August 2024 discount as replaced.
+- It found one disagreement, and it was false: Brightwater's "Delivery: 2 weeks" against Hillside Primary's "Orders reading books at the start of each term".
+- It then marked two true facts as superseded: that one about Hillside Primary, and Brightwater's 30-day returns.
+
+**`ask` again, after `tidy`:** the same answers from the same pages, 3 of 4 correct for both methods.
+
+**What this suggests**
+- On these questions, the map added nothing over plain search, and on the event questions it found worse pages.
+- Finding the right page and reading it properly are separate jobs, and either can fail. Checking what the model was given shows which one did.
+- A small model shouldn't mark facts as replaced on its own. It could suggest the change for a person to approve.
+
+**Limits:** four questions, nine pages, three passages per search, and one small model that drew the map, judged the conflicts and wrote the answers. This isn't a verdict on Cognee with a stronger model.
+
+
+**From testing the script on the two school discount pages:**
+- Loading took 55 seconds for two short pages.
+- The map linked the 2026 rule to 15%, 10% and 50 copies.
+- `tidy` found no disagreement, although the 2026 rule replaces the 2024 one.
+- With the other pages missing, Llama guessed ("order 4 weeks ahead") instead of saying it didn't know.
