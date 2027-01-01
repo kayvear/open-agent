@@ -7,11 +7,11 @@ The aim is to see how a memory product works, not to pick a winner.
 ## The parts
 | Part | Job |
 |---|---|
-| Llama 3.1 8B | Reads each page and lists the things and links in it. Also writes the answers |
+| Llama 3.1 8B, then Gemma 4 31B | Reads each page and lists the things and links in it. Also writes the answers |
 | EmbeddingGemma | Turns text into numbers, to match by meaning |
 | Cognee 1.6.21 | Runs the steps, and keeps the results in three local databases |
 
-Everything runs on this Mac, with Cognee's usage reports turned off ([settings](settings.env)). The exception is the picture of the map: opening it loads a drawing library and a font from the web.
+With Llama, everything runs on this Mac, with Cognee's usage reports turned off ([settings](settings.env)). The exception is the picture of the map: opening it loads a drawing library and a font from the web.
 
 ## How to run it
 Set up once:
@@ -67,7 +67,37 @@ In one try, Llama worked out 40 in its explanation but answered 30. So plain sea
 **Limits:** four questions, nine pages, three passages per search, and one small model that drew the map, judged the conflicts and wrote the answers. This isn't a verdict on Cognee with a stronger model. The reading test covers two questions about one set of rules, and doesn't show whether Gemma 12B would draw a better map.
 
 
-**From testing the script on the two school discount pages:**
+## Gemma 31B in the cloud (2027-01-01)
+Llama is a small model, so the same pages and questions were tried again with Gemma 31B, as in [lesson 10](../10-hindsight/notes.md). It runs through OpenRouter, on Amazon Bedrock only ([settings](settings-cloud.env)). The databases and EmbeddingGemma stay on the Mac, but the pages, facts and questions are sent out.
+
+```bash
+uv run --env-file .env --script lessons/09-cognee/lab.py remember --model gemma31
+```
+
+**The first run failed without saying so.** The map had 7 things, 4 links and none of the rules. Gemma had answered most pages with an empty `{ }`, and Cognee saved those as pages with no facts.
+- Cognee asks for a strict reply format only if LiteLLM, the library it uses, lists the model as supporting one. It doesn't list this model on OpenRouter, although Bedrock does support it.
+- `lab.py` now tells LiteLLM so. Four rule pages that had given nothing then gave 14 things and 10 links.
+
+**The second run, with the strict format (one load):** 21 seconds, 25 things and 20 links.
+
+| Question | Right | Plain, 3 passages | Map, 3 passages | Plain, 9 passages | Map, 9 passages |
+|---|---|---|---|---|---|
+| Children's author event, 80 tickets | 80 | 40 ✗ | 80 | 80 | 80 |
+| Weeks ahead to order | 5 | 5 | 5 | 5 | 5 |
+| Discount on 60 copies | 15% | 15% | not found ✗ | 15% | 15% |
+| Adults' event, 80 tickets | 40 | 40 | 80 ✗ | 40 | 40 |
+| **Score** | | **3/4** | **2/4** | **4/4** | **4/4** |
+
+- **All three wrong answers came with pages missing.** Plain search didn't bring back the page saying Nora Vale writes for children. The map search missed the April 2026 rule and the discount pages.
+- With nine passages, plain search was simply given all nine pages. The map search was given two to four, and still got everything right.
+- The map now links the April 2026 rule to the one it replaced. It left out "one book for every two tickets" and "5 weeks ahead", so those answers came from the page text stored beside the map.
+- **`tidy` found no disagreements, and never asked the model to compare any facts.** Cognee compares facts about the same thing in the map. Gemma had made each rule a thing of its own, so there was nothing to compare. The answers were the same before and after.
+- Answers took about 1 second. Both runs and the checks cost about $0.02 in total.
+
+**Limits:** one load, four questions and nine pages. The fix tells LiteLLM something it doesn't know, which isn't in Cognee's own instructions.
+
+## From testing the script
+**Llama, on the two school discount pages:**
 - Loading took 55 seconds for two short pages.
 - The map linked the 2026 rule to 15%, 10% and 50 copies.
 - `tidy` found no disagreement, although the 2026 rule replaces the 2024 one.

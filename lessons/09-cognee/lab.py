@@ -2,13 +2,18 @@
 # requires-python = ">=3.10,<3.15"
 # dependencies = ["cognee==1.6.21"]
 # ///
-"""Lesson 9: watch how Cognee remembers nine bookshop pages, fully on this Mac.
+"""Lesson 9: watch how Cognee remembers nine bookshop pages.
 
 Run from the project folder, in this order:
   uv run --script lessons/09-cognee/lab.py remember   load the pages: Llama draws the map, EmbeddingGemma indexes it
   uv run --script lessons/09-cognee/lab.py graph      print the map, and save a picture of it
   uv run --script lessons/09-cognee/lab.py ask        ask four questions, with plain search and with the map
   uv run --script lessons/09-cognee/lab.py tidy       let Cognee look for facts that disagree, then run ask again
+Everything runs on this Mac, with Llama 3.1 8B.
+
+Add --model gemma31 to use Gemma 31B in the cloud, with its own memory. This sends the made-up pages, facts and
+questions to OpenRouter, which may only use Amazon Bedrock. It needs the key, so start with: uv run --env-file .env --script
+Add --top N to ask, to change how many passages each search gets.
 """
 
 import argparse
@@ -24,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 SHOP = HERE.parent / "08-knowledge-base" / "shop"
 DATA = HERE / "data"  # Cognee's databases, and the picture
 DATASET = "shop"
-TOP = 3  # passages per search. With only nine pages, more would hand over most of them
+TOP = 3  # passages per search, unless --top says otherwise. With only nine pages, more would hand over most of them
 
 PAGES = [
     "authors/nora-vale.md",
@@ -50,10 +55,25 @@ QUESTIONS = [
      "40: the April 2026 rule, one book for every two tickets, still applies to adults"),
 ]
 
-# Cognee reads its settings when it is imported, so these come first.
-os.environ["COGNEE_ENV_FILE"] = str(HERE / "settings.env")
-os.environ["SYSTEM_ROOT_DIRECTORY"] = str(DATA / "system")
-os.environ["DATA_ROOT_DIRECTORY"] = str(DATA / "files")
+def load_settings(model):
+    """Cognee reads its settings when it is imported, so this runs first."""
+    data = DATA
+    if model == "gemma31":
+        key = os.environ.get("OPENROUTER_API_KEY")
+        if not key:
+            sys.exit("No OpenRouter key found. Put it in .env and add --env-file .env after 'uv run'.")
+        os.environ["LLM_API_KEY"] = key
+        data = DATA / "gemma31"
+    os.environ["COGNEE_ENV_FILE"] = str(HERE / ("settings-cloud.env" if model == "gemma31" else "settings.env"))
+    os.environ["SYSTEM_ROOT_DIRECTORY"] = str(data / "system")
+    os.environ["DATA_ROOT_DIRECTORY"] = str(data / "files")
+    if model == "gemma31":
+        import litellm
+
+        # Cognee only asks for a strict format if LiteLLM lists the model as supporting one, and it doesn't list this one.
+        # Without it, Gemma answered most pages with an empty {}, and Cognee saved those as pages with no facts.
+        litellm.register_model({"openrouter/google/gemma-4-31b-it": {"supports_response_schema": True, "litellm_provider": "openrouter", "mode": "chat"}})
+    return data
 
 
 async def the_map():
@@ -91,8 +111,8 @@ async def graph():
     for source, relation, target, info in sorted(links, key=lambda l: things[l[0]]["name"]):
         marks = ", ".join(mark["status"] for mark in info.get("conflict_marks") or [])  # added by tidy
         print(f"  {things[source]['name']} -> {relation} -> {things[target]['name']}{f'  [{marks}]' if marks else ''}")
-        print(f"      {info.get('edge_text') or ''}")  # the sentence Llama kept with the link
-    picture = DATA / "map.html"
+        print(f"      {info.get('edge_text') or ''}")  # the sentence the model kept with the link
+    picture = FOLDER / "map.html"
     await visualize_graph(str(picture), dataset=DATASET, full=True)
     print(f"\nPicture: open {picture.relative_to(Path.cwd()) if picture.is_relative_to(Path.cwd()) else picture}")
 
@@ -119,11 +139,11 @@ async def ask():
     for question, right in QUESTIONS:
         print(f"\n{'=' * 90}\n{question}\nRight answer: {right}")
         for label, kind in (("Plain search", SearchType.RAG_COMPLETION), ("With the map", SearchType.GRAPH_COMPLETION)):
-            options = {"query_type": kind, "datasets": [DATASET], "top_k": TOP}
+            options = {"query_type": kind, "datasets": [DATASET], "top_k": ARGS.top}
             start = time.monotonic()
             answer = await cognee.recall(question, **options)
             took = time.monotonic() - start
-            found = await cognee.recall(question, only_context=True, **options)  # what Llama was given
+            found = await cognee.recall(question, only_context=True, **options)  # what the model was given
             context = "\n".join(entry.text for entry in found)
             pages = [page for page, start in starts.items() if start in context]
             print(f"\n{label} ({took:.0f} s): {' '.join(entry.text for entry in answer)}")
@@ -132,13 +152,13 @@ async def ask():
                 print("  " + context.replace("\n", "\n  "))
 
 
-def check_models():
+def check_models(model):
     try:
         with urllib.request.urlopen("http://localhost:11434/api/tags", timeout=5) as response:
             ready = response.read().decode()
     except (urllib.error.URLError, OSError):
         sys.exit("Couldn't reach Ollama. Start it with: brew services start ollama")
-    if "llama3.1:8b-8k" not in ready:
+    if model == "llama" and "llama3.1:8b-8k" not in ready:
         sys.exit("Run: ollama pull llama3.1:8b && ollama create llama3.1:8b-8k -f lessons/09-cognee/Modelfile")
     if "embeddinggemma" not in ready:
         sys.exit("Run: ollama pull embeddinggemma")
@@ -148,9 +168,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Watch how Cognee remembers nine bookshop pages.")
     parser.add_argument("command", choices=["remember", "graph", "ask", "tidy"])
     parser.add_argument("--pages", type=int, metavar="N", help="with remember: load only the last N pages, for a quick try")
-    parser.add_argument("--context", action="store_true", help="with ask: also show the text Llama was given")
+    parser.add_argument("--context", action="store_true", help="with ask: also show the text the model was given")
+    parser.add_argument("--model", choices=["llama", "gemma31"], default="llama")
+    parser.add_argument("--top", type=int, default=TOP, metavar="N", help=f"with ask: passages per search (default {TOP})")
     ARGS = parser.parse_args()
-    check_models()
+    check_models(ARGS.model)
+    FOLDER = load_settings(ARGS.model)
+    print("Model: " + ("Gemma 31B in the cloud. Pages and questions are sent to OpenRouter" if ARGS.model == "gemma31" else "Llama 3.1 8B on this Mac"))
     if ARGS.command == "remember":
         asyncio.run(remember(PAGES[-ARGS.pages :] if ARGS.pages else PAGES))
     else:

@@ -2,13 +2,19 @@
 # requires-python = ">=3.11,<3.14"
 # dependencies = ["hindsight-all==1.4.1"]
 # ///
-"""Lesson 10: give Hindsight the same nine bookshop pages and four questions as Cognee, fully on this Mac.
+"""Lesson 10: give Hindsight the same nine bookshop pages and four questions as Cognee.
 
 Run from the project folder, in this order:
   uv run --script lessons/10-hindsight/lab.py remember   load the pages, then wait while it combines facts into beliefs
   uv run --script lessons/10-hindsight/lab.py show       print the facts and the beliefs it kept
   uv run --script lessons/10-hindsight/lab.py ask        ask four questions, in two ways
 Add --model gemma12 to use Gemma 12B instead of Llama 3.1 8B. Each model has its own memory.
+Both run fully on this Mac.
+
+Add --model gemma31 to use Gemma 31B in the cloud. This sends the made-up pages, facts and questions to OpenRouter,
+which may only use Amazon Bedrock. It needs the key, so start with: uv run --env-file .env --script
+
+Add --question N to ask only question N (1 to 4).
 """
 
 import argparse
@@ -23,8 +29,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SHOP = HERE.parent / "08-knowledge-base" / "shop"
 DATA = HERE / "data"  # Hindsight's database
-MODELS = {"llama": "llama3.1:8b-8k", "gemma12": "gemma4:12b"}
+MODELS = {"llama": "llama3.1:8b-8k", "gemma12": "gemma4:12b", "gemma31": "google/gemma-4-31b-it"}
+CLOUD = {"gemma31"}
 SYSTEM = "Answer the question using the provided context. Be as brief as possible."  # the same words Cognee used
+ASK_LIMIT = 300  # seconds to wait for Hindsight to answer one question by itself
 MONTHS = "January February March April May June July August September October November December".split()
 
 # Lesson 9's pages and questions, in the same order, so the results can be compared
@@ -47,12 +55,18 @@ QUESTIONS = [
 ]
 
 
-def load_settings(model):
-    for line in (HERE / "settings.env").read_text().splitlines():
-        if line and not line.startswith("#"):
-            name, value = line.split("=", 1)
-            os.environ[name] = value
+def load_settings(model, cloud):
+    for name in ["settings.env"] + (["settings-cloud.env"] if cloud else []):
+        for line in (HERE / name).read_text().splitlines():
+            if line and not line.startswith("#"):
+                setting, value = line.split("=", 1)
+                os.environ[setting] = value
     os.environ["HINDSIGHT_API_LLM_MODEL"] = model
+    if cloud:
+        key = os.environ.get("OPENROUTER_API_KEY")
+        if not key:
+            sys.exit("No OpenRouter key found. Put it in .env and add --env-file .env after 'uv run'.")
+        os.environ["HINDSIGHT_API_LLM_API_KEY"] = key
 
 
 def page_date(text):
@@ -121,13 +135,24 @@ def answer_from(model, question, context):
             {"role": "user", "content": f"The question is: `{question}`\nAnd here is the context: `{context}`"},
         ],
         "stream": False,
-        "options": {"temperature": 0, "num_ctx": 8192},
     }
+    if os.environ["HINDSIGHT_API_LLM_PROVIDER"] == "openrouter":
+        return answer_from_cloud(body)
+    body["options"] = {"temperature": 0, "num_ctx": 8192}
     if model.startswith("gemma"):
         body["think"] = False
     request = urllib.request.Request("http://localhost:11434/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=900) as response:
         return json.load(response)["message"]["content"].strip()
+
+
+def answer_from_cloud(body):
+    """The same request, sent through OpenRouter with the same limits on where it may go."""
+    body = {**body, "temperature": 0, **json.loads(os.environ["HINDSIGHT_API_LLM_EXTRA_BODY"])}
+    headers = {"Content-Type": "application/json", "Authorization": f"Bearer {os.environ['HINDSIGHT_API_LLM_API_KEY']}"}
+    url = f"{os.environ['HINDSIGHT_API_LLM_BASE_URL']}/chat/completions"
+    with urllib.request.urlopen(urllib.request.Request(url, json.dumps(body).encode(), headers), timeout=180) as response:
+        return json.load(response)["choices"][0]["message"]["content"].strip()
 
 
 def dated(item):
@@ -136,8 +161,8 @@ def dated(item):
     return f"[{day}] " if day and day < "2026-12" else ""
 
 
-def ask(client, model):
-    for question, right in QUESTIONS:
+def ask(client, model, only=None):
+    for question, right in [QUESTIONS[only - 1]] if only else QUESTIONS:
         print(f"\n{'=' * 90}\n{question}\nRight answer: {right}")
         start = time.monotonic()
         found = client.recall("shop", question).results
@@ -147,10 +172,11 @@ def ask(client, model):
         for item in found:
             print(f"    {item.type}: {dated(item)}{item.text}")
         start = time.monotonic()
+        print(f"\nHindsight is answering by itself (up to {ASK_LIMIT} s)...")
         try:
             print(f"\nHindsight answers by itself: {client.reflect('shop', question).text}  [{time.monotonic() - start:.0f} s]")
         except Exception as error:  # a small model may not manage its own search steps
-            print(f"\nHindsight answers by itself: FAILED, {type(error).__name__}: {str(error)[:300]}")
+            print(f"\nHindsight answers by itself: FAILED after {time.monotonic() - start:.0f} s, {type(error).__name__}: {str(error)[:300]}")
 
 
 def main():
@@ -158,12 +184,17 @@ def main():
     parser.add_argument("command", choices=["remember", "show", "ask"])
     parser.add_argument("--model", choices=MODELS, default="llama")
     parser.add_argument("--pages", type=int, metavar="N", help="with remember: load only the first N pages, for a quick try")
+    parser.add_argument("--question", type=int, choices=range(1, len(QUESTIONS) + 1), help="with ask: only this question")
     args = parser.parse_args()
+    sys.stdout.reconfigure(line_buffering=True)  # show progress straight away, even when writing to a log
     model = MODELS[args.model]
-    with urllib.request.urlopen("http://localhost:11434/api/tags", timeout=5) as response:
-        if model not in response.read().decode():
-            sys.exit(f"Ollama doesn't have {model}. See the setup in notes.md")
-    load_settings(model)
+    cloud = args.model in CLOUD
+    if not cloud:
+        with urllib.request.urlopen("http://localhost:11434/api/tags", timeout=5) as response:
+            if model not in response.read().decode():
+                sys.exit(f"Ollama doesn't have {model}. See the setup in notes.md")
+    load_settings(model, cloud)
+    print(f"Model: {model}, " + ("in the cloud: pages and questions are sent to OpenRouter" if cloud else "on this machine"))
     folder = DATA / (args.model + ("-try" if args.pages else ""))
     if args.command == "remember" and folder.exists():
         sys.exit(f"{folder} already holds a memory. Delete that folder to start again.")
@@ -175,18 +206,18 @@ def main():
 
     server = HindsightServer(
         db_url=f"pg0://lesson10-{folder.name}?data_dir={folder}",
-        llm_provider="ollama",
+        llm_provider=os.environ["HINDSIGHT_API_LLM_PROVIDER"],
         llm_model=model,
-        llm_api_key="ollama",
+        llm_api_key=os.environ["HINDSIGHT_API_LLM_API_KEY"],
         llm_base_url=os.environ["HINDSIGHT_API_LLM_BASE_URL"],
         log_level="warning",
     )
     try:
         server.start(timeout=600)  # the first start downloads the search models
-        client = HindsightClient(base_url=server.url, timeout=1800)
+        client = HindsightClient(base_url=server.url, timeout=ASK_LIMIT if args.command == "ask" else 1800)
         client.url = server.url
         if args.command == "ask":
-            ask(client, model)
+            ask(client, model, args.question)
         else:
             {"remember": remember, "show": show}[args.command](client)
     finally:
